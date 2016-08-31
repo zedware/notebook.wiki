@@ -1,0 +1,31 @@
+
+Read the excellent summary here [[https://gist.github.com/stephenturner/e3bc5cfacc2dc67eca8b][link]].
+
+The development machine is too old, but more and more projects need c++11 support. Red Hat creates the tool sets, devtoolset-2(gcc-4.8.2)、devtoolset-3(gcc-4.9.2)、devtoolset-4(gcc-5.2.1). They have gcc, gdb, eclipse packaged.
+
+#+BEGIN_SRC
+$ sudo wget -O /etc/yum.repos.d/slc6-devtoolset.repo http://linuxsoft.cern.ch/cern/devtoolset/slc6-devtoolset.repo
+$ sudo rpm --import http://ftp.scientificlinux.org/linux/scientific/5x/x86_64/RPM-GPG-KEYs/RPM-GPG-KEY-cern
+$ sudo yum install devtoolset-2 
+#+END_SRC
+
+We can choose the packages, for example,
+#+BEGIN_SRC
+$ sudo yum install devtoolset-2-toolchain
+#+END_SRC
+
+Switch to the devtoolset. NB: no sudo here.
+#+BEGIN_SRC
+$ scl enable devtoolset-2 bash
+#+END_SRC
+
+Or we can add the line to .bash_profile.
+#+BEGIN_SRC
+$ source /opt/rh/devtoolset-2/enable
+#+END_SRC
+
+Or we can make it the default tool chain.
+#+BEGIN_SRC
+$ sudo ln -s /opt/rh/devtoolset-2/root/usr/bin/* /usr/local/bin/
+$ sudo hash -r
+#+END_SRC
