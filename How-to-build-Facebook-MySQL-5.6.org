@@ -1,4 +1,4 @@
-The offical steps: [[https://github.com/facebook/mysql-5.6/wiki/Build-Steps][steps]]
+The offical steps: [[https://github.com/facebook/mysql-5.6/wiki/Build-Steps][build steps]]
 
 #+BEGIN_SRC
 $ more go.sh
@@ -16,3 +16,5 @@ cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
 
 make -j
 #+END_SRC
+
+If lz4 is missing, visit [[http://cyan4973.github.io/lz4/][lz4]].
