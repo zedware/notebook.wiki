@@ -1,4 +1,4 @@
-* Install required packages according to INSTALL and README.
+*** Install required packages according to INSTALL and README.
 #+BEGIN_SRC
 $ wget http://download.savannah.gnu.org/releases/libunwind/libunwind-1.1.tar.gz
 $ tar -xzvf libunwind-1.1.tar.bz2 
@@ -9,7 +9,7 @@ $ sudo make install
 $ sudo yum install graphviz
 #+END_SRC
 
-* Clone the rep and install it.
+*** Clone the rep and install it.
 #+BEGIN_SRC
 $ git clone https://github.com/gperftools/gperftools
 $ cd gperftools
@@ -21,7 +21,7 @@ $ sudo make install
 
 If libunwind not installed correctly, can use: ./configure --enable-frame-pointers to use the builtin unwind. And make applications with -fno-omit-frame-pointer.
 
-* Sample application.
+*** Sample application.
 https://github.com/gperftools/gperftools/README
 
 #+BEGIN_SRC 
@@ -31,5 +31,5 @@ $ CPUPROFILE=/tmp/x.out ./x
 $ pprof --gv ./x /tmp/x.out
 #+END_SRC
 
-* Go version of the perf tool: pprof.
+*** Go version of the perf tool: pprof.
 https://github.com/google/pprof
