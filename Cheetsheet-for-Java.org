@@ -1,2 +1,2 @@
 * Why use `b & 0xFF` in bitwise operators?
-Bitwise operators in Java is not the same as that in C/C++. See [[http://henkelmann.eu/2011/02/24/a_curse_on_java_bitwise_operators][Lessons]] for details.
+Bitwise operators in Java is not the same as that in C/C++. See [[http://henkelmann.eu/2011/02/24/a_curse_on_java_bitwise_operators][lesson]] for details.
