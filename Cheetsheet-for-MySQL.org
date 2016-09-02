@@ -1,1 +1,6 @@
 Tricks and traps for JDBC application - [[http://codepub.cn/2016/04/15/A-small-trap-of-JDBC-connection-to-MySql-in-java/][zero timestamp etc.]].
+
+http://severalnines.com/blog/mysql-docker-containers-understanding-basics
+http://severalnines.com/blog/mysql-docker-building-container-image
+http://severalnines.com/blog/mysql-docker-single-host-networking-mysql-containers
+http://severalnines.com/blog/mysql-docker-introduction-docker-swarm-mode-and-multi-host-networking
