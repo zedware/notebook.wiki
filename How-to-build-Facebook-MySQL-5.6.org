@@ -18,3 +18,7 @@ make -j
 #+END_SRC
 
 If lz4 is missing, visit [[http://cyan4973.github.io/lz4/][lz4]].
+
+Notes:
+1. CXXFLAGS=-Woverloaded-virtual
+1. make VERBOSE=1
