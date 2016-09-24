@@ -1,2 +1,40 @@
+* How to print the JVM settings?
+
+#+BEGIN_SRC
+$ java -XshowSettings:properties -version
+#+END_SRC
+
+* JDK tools
+** hprof http://docs.oracle.com/javase/7/docs/technotes/samples/hprof.html
+** jstack http://flysnowxf.iteye.com/blog/1162691
+
+1. top or ps -ef to find the pid
+1. top -p <pid>, then shift+h to show threads, and find the interesting tid
+1. jstack <pid> | grep -A 10 <tid>
+
+** jstat, jmap, jdb, jps, jinfo etc.
+
+http://ju.outofmemory.cn/entry/147496
+http://www.cnblogs.com/yyyt/p/4307828.html
+http://docs.oracle.com/javase/6/docs/technotes/tools/share/jstat.html
+
+Memory usage
+#+BEGIN_SRC
+$ jmap -histo:live 20627
+#+END_SRC
+
+Memory usage and GC times/timestamp. Where 1000 means 1ms, 5 means 5 times.
+#+BEGIN_SRC
+$ jstat -gcutil 20627 1000 5
+#+END_SRC
+
+* How to print the backtrace?
+
+#+BEGIN_SRC
+for (StackTraceElement ste : Thread.currentThread().getStackTrace()) {
+    System.out.println(ste);
+}
+#+END_SRC
+
 * Why use `b & 0xFF` in bitwise operators?
 Bitwise operators in Java is not the same as that in C/C++. Read [[http://henkelmann.eu/2011/02/24/a_curse_on_java_bitwise_operators][this great article]] for details.
