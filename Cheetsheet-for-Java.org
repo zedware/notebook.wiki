@@ -19,7 +19,9 @@ http://flysnowxf.iteye.com/blog/1162691
 ** jstat, jmap, jdb, jps, jinfo etc.
 
 http://ju.outofmemory.cn/entry/147496
+
 http://www.cnblogs.com/yyyt/p/4307828.html
+
 http://docs.oracle.com/javase/6/docs/technotes/tools/share/jstat.html
 
 Memory usage
