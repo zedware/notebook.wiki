@@ -25,7 +25,8 @@ If lz4 is missing, visit [[http://cyan4973.github.io/lz4/][lz4]].
 
 The official steps: [[http://dev.mysql.com/doc/refman/8.0/en/source-installation.html][build steps]].
 
-** boost >= 1.60
+** boost 1.60
+Add -DWITH_BOOST=/usr/local/boost_1_60_0 to cmake.
 
 Notes:
 1. CXXFLAGS=-Woverloaded-virtual
