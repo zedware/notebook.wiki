@@ -1,3 +1,5 @@
+* Facebook MySQL 5.6
+
 The offical steps: [[https://github.com/facebook/mysql-5.6/wiki/Build-Steps][build steps]]
 
 #+BEGIN_SRC
@@ -18,6 +20,12 @@ make -j
 #+END_SRC
 
 If lz4 is missing, visit [[http://cyan4973.github.io/lz4/][lz4]].
+
+* Oracle MySQL 8.0.0
+
+The official steps: [[http://dev.mysql.com/doc/refman/8.0/en/source-installation.html][build steps]].
+
+** boost >= 1.60
 
 Notes:
 1. CXXFLAGS=-Woverloaded-virtual
