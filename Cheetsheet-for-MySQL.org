@@ -31,14 +31,15 @@ socket=/usr/local/mysql/mysql.sock
 $ mkdir data
 $ scripts/mysql_install_db --defaults-file=my.cnf
 $ /usr/bin/mysql_install_db --datadir=/var/lib/mysql --defaults-file=/usr/my.cnf
+#+END_SRC
 
-5.7: http://dev.mysql.com/doc/refman/5.7/en/data-directory-initialization-mysqld.html
+For 5.7/8.0: http://dev.mysql.com/doc/refman/5.7/en/data-directory-initialization-mysqld.html
+
+#+BEGIN_SRC
 $ bin/mysqld --defaults-file=my.cnf --initialize-insecure
 $ bin/mysqld --defaults-file=my.cnf
 $ bin/mysql -uroot -S/usr/local/mysql/mysql.sock
 mysql> select version();
-
-5.7:
 $ bin/mysqld --defaults-file=my.cnf --skip-grant-tables
 $ bin/mysql -uroot -S/usr/local/mysql5.7/mysql.sock
 #+END_SRC
