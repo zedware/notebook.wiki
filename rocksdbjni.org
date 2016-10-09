@@ -1,0 +1,6 @@
+#+BEEGIN_SRC
+VS2013 x64 Native Tools Command Prompt
+D:\> mkdir build
+D:\> cd build
+D:\> cmake .. -G "Visual Studio 12 2013 Win64" -DJNI=1
+#+END_SRC
