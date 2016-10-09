@@ -1,6 +1,25 @@
+* Common
+
+Checkout a stable branch/tag since the latest version (master) is not stable.
+
+#+BEGIN_SRC
+$ git checkout -b v4.11.2 v4.11.2
+#+END_SRC
+
+* Windows
+
 #+BEGIN_SRC
 VS2013 x64 Native Tools Command Prompt
 D:\> mkdir build
 D:\> cd build
 D:\> cmake .. -G "Visual Studio 12 2013 Win64" -DJNI=1
+D:\> msbuild /m rocksdb.sln
+#+END_SRC
+
+* Linux
+
+#+BEGIN_SRC
+$ scl enable devtoolset-3 bash
+$ make -j clean
+$ make -j check
 #+END_SRC
