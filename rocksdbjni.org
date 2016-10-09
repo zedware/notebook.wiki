@@ -22,4 +22,5 @@ D:\> msbuild /m rocksdb.sln
 $ scl enable devtoolset-3 bash
 $ make -j clean
 $ make -j check
+$ make -j rocksdbjava # For rocksdbjni
 #+END_SRC
