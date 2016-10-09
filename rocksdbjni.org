@@ -1,4 +1,4 @@
-#+BEEGIN_SRC
+#+BEGIN_SRC
 VS2013 x64 Native Tools Command Prompt
 D:\> mkdir build
 D:\> cd build
