@@ -38,6 +38,16 @@ $ jstat -gcutil 20627 1000 5
 
 * Eclipse
 
+** Disable code formattor
+
+#+BEGIN_SRC
+//
+// @formatter:off
+// Comments
+// @formatter:on
+//
+#+END_SRC
+
 ** Enable assertion
 
 Windows -> Preferences -> Java -> Installed JREs -> Edit -> Default VM arguments:
