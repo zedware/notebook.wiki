@@ -74,3 +74,5 @@ for (StackTraceElement ste : Thread.currentThread().getStackTrace()) {
 
 ** Why use `b & 0xFF` in bitwise operators?
 Bitwise operators in Java is not the same as that in C/C++. Read [[http://henkelmann.eu/2011/02/24/a_curse_on_java_bitwise_operators][this great article]] for details.
+
+Also see [[https://stackoverflow.com/questions/5017954/bitwise-on-a-long#][long & 0xFFFFFFFF vs. long & 0xFFFFFFFFL]].
