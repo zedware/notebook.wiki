@@ -1,0 +1,7 @@
+* Huge VM size caused by glibc
+
+https://www.ibm.com/developerworks/community/blogs/kevgrig/entry/linux_glibc_2_10_rhel_6_malloc_may_show_excessive_virtual_memory_usage?lang=en
+
+#+BEGIN_SRC
+$ sudo pmap -x <pid>
+#+END_SRC
