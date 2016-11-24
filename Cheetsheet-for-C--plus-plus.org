@@ -467,9 +467,12 @@ int main (void)
 
 * gcc attribute((constructor))
 
+#+NAME: <embed>
+#+BEGIN_SRC <text>
 5.24 Declaring Attributes of Functions
 https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#Common-Function-Attributes
 * __STDC_LIMIT_MACROS, __STDC_CONSTANT_MACROS 
+#+END_SRC
 
 http://stackoverflow.com/questions/986426/what-do-stdc-limit-macros-and-stdc-constant-macros-mean
 https://sourceware.org/bugzilla/show_bug.cgi?id=15366
