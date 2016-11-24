@@ -18,3 +18,8 @@ Intel 的 idiv 指令可以一次性的计算出商和余数，如果除法和�
 
 编译器通常会将常量表达式优化为常量，但是如果该表达式中用到了常量数组，可能不会被优化掉（原因可能是因为常量数组跨了文件）。
 
+* Stack unwind
+
+[[http://blog.reverberate.org/2013/05/deep-wizardry-stack-unwinding.html]] 写得比较好懂，但是缺乏 x64 的很多细节。
+
+上文给出的一个链接：[[https://blogs.oracle.com/eschrock/entry/debugging_on_amd64_part_one]]
