@@ -9,3 +9,12 @@ The typical case is found the VM values list by `top' is much larger than expect
 See  [[https://www.ibm.com/developerworks/community/blogs/kevgrig/entry/linux_glibc_2_10_rhel_6_malloc_may_show_excessive_virtual_memory_usage?lang=en]] and 
 [[http://udrepper.livejournal.com/20948.html]]
 
+* 优化整数除法以及取余
+
+[[http://www.hackersdelight.org/magic.htm]] 除法可以被优化为乘法和移位。编译器产生的汇编代码会有类似的优化。
+[[https://github.com/ridiculousfish/libdivide/blob/master/README.txt]] 优化除法的一个函数库（头文件）
+
+Intel 的 idiv 指令可以一次性的计算出商和余数，如果除法和模是紧挨着的两条指令，编译器可能会优化为一个 idiv。
+
+编译器通常会将常量表达式优化为常量，但是如果该表达式中用到了常量数组，可能不会被优化掉（原因可能是因为常量数组跨了文件）。
+
