@@ -299,6 +299,8 @@ https://www.technovelty.org/linux/debugging-__thead-variables-from-coredumps.htm
 
 * Allocator分配内存不对齐导致pthread_spinlock_t跨cache line，从而死锁
 
+#+NAME: <embed>
+#+BEGIN_SRC <text>
 $ find . -name '*pthread*lock*' | grep spin | grep x86_64
 ./sysdeps/x86_64/nptl/pthread_spin_unlock.S
 ./sysdeps/x86_64/nptl/pthread_spin_lock.S
@@ -316,9 +318,12 @@ in a cache line, the processor may not assert the LOCK# signal on the bus. Inste
 internally and allow it’s cache coherency mechanism to ensure that the operation is carried out atomically. This
 operation is called “cache locking.” The cache coherency mechanism automatically prevents two or more processors
 that have cached the same area of memory from simultaneously modifying data in that area.
+#+END_SRC
 
 spin lock的值默认为1。lock时会将值从1自减1到0，unlock时会将值从0直接改到1。lock是一个带lock prefix的decl指令。unlock是没有lock prefix的movl。
 
+#+NAME: <embed>
+#+BEGIN_SRC <text>
 $ objdump -S /lib64/libpthread-2.12.so出来的内容：
 0000003854c0c110 <pthread_spin_lock>:
   3854c0c110:   f0 ff 0f                lock decl (%rdi)                                  <===
@@ -357,10 +362,14 @@ pthread_spin_lock:
 	jg	1b
 	jmp	2b
 	.size	pthread_spin_lock,.-pthread_spin_lock
+#+END_SRC
 
 objdump中没有找到pthread_spin_unlock的代码。不知道怎么优化掉了？
 
 平台相关的代码：unlock给lock赋值为1时是没有加锁的
+
+#+NAME: <embed>
+#+BEGIN_SRC <text>
 ./sysdeps/x86_64/nptl/pthread_spin_unlock.S
 	.globl	pthread_spin_unlock
 	.type	pthread_spin_unlock,@function
@@ -374,9 +383,12 @@ pthread_spin_unlock:
 	/* The implementation of pthread_spin_init is identical.  */
 	.globl	pthread_spin_init
 pthread_spin_init = pthread_spin_unlock
+#+END_SRC
 
 平台无关的代码：./nptl/pthread_spin_unlock.c
 
+#+NAME: <embed>
+#+BEGIN_SRC <text>
 int
 pthread_spin_unlock (pthread_spinlock_t *lock)
 {
@@ -384,9 +396,15 @@ pthread_spin_unlock (pthread_spinlock_t *lock)
   *lock = 0;
   return 0;
 }
+#+END_SRC
 
 这应该是个编译器搞的barrier。CPU的barrier应该加mfence： http://patchwork.ozlabs.org/patch/404751/？
+
+#+NAME: <embed>
+#+BEGIN_SRC <text>
+
 #define atomic_full_barrier() __asm ("" ::: "memory")
+#+END_SRC
 
 source code: sandbox/thread_local.cc
 
