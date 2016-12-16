@@ -79,5 +79,5 @@ Also see [[https://stackoverflow.com/questions/5017954/bitwise-on-a-long#][long 
 
 * log4j
 
-1.x to 1.2 migrate [[https://logging.apache.org/log4j/2.x/manual/migration.html][link]].
-1.2 sample with Maven [[http://mycuteblog.com/log4j2-xml-configuration-example/][link]].
+1. 1.x to 1.2 migrate [[https://logging.apache.org/log4j/2.x/manual/migration.html][link]].
+1. 1.2 sample with Maven [[http://mycuteblog.com/log4j2-xml-configuration-example/][link]].
