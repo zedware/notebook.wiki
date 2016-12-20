@@ -81,3 +81,23 @@ Also see [[https://stackoverflow.com/questions/5017954/bitwise-on-a-long#][long 
 
 1. 1.x to 1.2 migrate [[https://logging.apache.org/log4j/2.x/manual/migration.html][link]].
 1. 1.2 sample with Maven [[http://mycuteblog.com/log4j2-xml-configuration-example/][link]].
+
+* jmap
+
+http://stackoverflow.com/questions/5085889/l-array-notation-where-does-it-come-from/12505922#12505922
+
+[Z = boolean
+[B = byte
+[S = short
+[I = int
+[J = long
+[F = float
+[D = double
+[C = char
+[L = any non-primitives(Object)
+
+To get the main data-type, you need: [Object].getClass().getComponentType();
+It will return null if the "object" is not an array. to determine if it is an array, just call:
+  [Any Object].getClass().isArray()
+or
+  Class.class.isArray();
