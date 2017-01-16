@@ -16,7 +16,7 @@ http://flysnowxf.iteye.com/blog/1162691
 1. top -p <pid>, then shift+h to show threads, and find the interesting tid
 1. jstack <pid> | grep -A 10 <tid>
 
-** jstat, jmap, jdb, jps, jinfo etc.
+** jstat, jmap, jhat, jdb, jps, jinfo etc.
 
 http://ju.outofmemory.cn/entry/147496
 
@@ -29,6 +29,8 @@ Memory usage
 #+BEGIN_SRC
 $ jmap -histo:live 20627
 #+END_SRC
+
+jhat: http://petermodzelewski.blogspot.com/2013/06/short-jhat-tutorial-diagnosing.html
 
 Memory usage and GC times/timestamp. Where 1000 means 1ms, 5 means 5 times.
 
