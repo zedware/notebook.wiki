@@ -24,13 +24,18 @@ http://www.cnblogs.com/yyyt/p/4307828.html
 
 http://docs.oracle.com/javase/6/docs/technotes/tools/share/jstat.html
 
+http://petermodzelewski.blogspot.com/2013/06/short-jhat-tutorial-diagnosing.html
+
 Memory usage
 
 #+BEGIN_SRC
-$ jmap -histo:live 20627
-#+END_SRC
+$ jps -l
 
-jhat: http://petermodzelewski.blogspot.com/2013/06/short-jhat-tutorial-diagnosing.html
+$ jmap -histo:live 20627
+
+$ jmap -dump:file=dump.map 20627
+$ jhat -port 7401 -J-mx4G dump.map
+#+END_SRC
 
 Memory usage and GC times/timestamp. Where 1000 means 1ms, 5 means 5 times.
 
