@@ -45,7 +45,13 @@ $ jstat -gcutil 20627 1000 5
 
 * Eclipse
 
-** Disable code formattor
+** Install Check style plugin
+
+When importing a Maven project, it may depends on check style plugin and report several errors like this: https://issues.apache.org/jira/browse/CALCITE-994. The solution is to place the attached file there to the top dir of the project and let Eclipse knows it (as described in the link).
+
+The next problem is to install check style plugin. The automatically prompted steps may fail. And I have to follow the manual steps listed at the bottom of http://eclipse-cs.sourceforge.net/#!/install.
+
+** Disable code formatter
 
 #+BEGIN_SRC
 //
