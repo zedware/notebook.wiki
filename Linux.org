@@ -3,6 +3,7 @@
 1. Install it, e.g. https://emacsformacosx.com
 2. edit ~/.emacs
 
+#+BEGIN_SRC
 ;; http://orgmode.org/manual/Installation.html#Installation
 (package-initialize)
 
@@ -39,6 +40,7 @@
 (add-to-list 'package-archives
   '("melpa" . "http://melpa.milkbox.net/packages/") t)
 (require 'ox-gfm)
+#+END_SRC
 
 * Huge VM size caused by glibc
 
