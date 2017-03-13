@@ -114,3 +114,6 @@ It will return null if the "object" is not an array. to determine if it is an ar
   [Any Object].getClass().isArray()
 or
   Class.class.isArray();
+
+* CRC
+http://pzemtsov.github.io/2015/11/21/crc32-intrinsic-java-or-c-with-jni.html
