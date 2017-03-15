@@ -117,3 +117,9 @@ or
 
 * CRC
 http://pzemtsov.github.io/2015/11/21/crc32-intrinsic-java-or-c-with-jni.html
+
+* Ignore Errors/Warnings in files
+
+<Right click a project> -> Build Path -> Configure Build Path -> Ignore optional compile problems: Yes
+
+http://stackoverflow.com/questions/3736208/how-to-exclude-a-folder-that-is-producing-warnings-errors-in-an-eclipse-project
