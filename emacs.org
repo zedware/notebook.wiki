@@ -80,3 +80,9 @@
   #+END_SRC
 
 1. Include the org-stuff.el in ~/.emacs.d/init.el.
+
+1. Troubles
+   
+   + Install latest colure-mode package
+
+     https://github.com/clojure-emacs/cider/issues/1553
