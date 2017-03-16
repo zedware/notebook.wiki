@@ -1,5 +1,6 @@
 * Configuration
-** Simplest way
+
+** The simplest way
 1. Install it, e.g. https://emacsformacosx.com
 2. edit ~/.emacs
 
