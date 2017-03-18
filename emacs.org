@@ -86,3 +86,9 @@
    + Install latest colure-mode package
 
      https://github.com/clojure-emacs/cider/issues/1553
+
+* Move the buffer/window around
+
+https://www.emacswiki.org/emacs/buffer-move.el
+
+Save it as ~/.emacs.d/customizations/buffer-move.el, and load it in ~/.emacs.d/init.el.
