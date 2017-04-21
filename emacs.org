@@ -41,6 +41,9 @@
   (add-to-list 'package-archives
     '("melpa" . "http://melpa.milkbox.net/packages/") t)
   (require 'ox-gfm)
+
+  ;; Wrap at Window Edge for org-mode 
+  (setq org-startup-truncated nil)
   #+END_SRC
 
 ** The complicated way in Clojure
@@ -77,6 +80,9 @@
 
   ;; org2markdown
   (require 'ox-gfm)
+
+  ;; Wrap at Window Edge for org-mode 
+  (setq org-startup-truncated nil)
   #+END_SRC
 
 1. Include the org-stuff.el in ~/.emacs.d/init.el.
