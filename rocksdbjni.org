@@ -25,3 +25,29 @@ $ make -j clean
 $ make -j check
 $ make -j rocksdbjava # For rocksdbjni
 #+END_SRC
+
+* macOS
+
+Same as Linux.
+
+* jdb_bench.sh (Sample code for macOS.)
+
+#+BEGIN_SRC
+$ make -j rocksdbjava
+$ cd java
+$ make db_bench
+$ ./jdb_bench.sh
+#+END_SRC
+
+1. Since there are multiple jars in target, make a change in jdb_bench.sh:
+
+#+BEGIN_SRC
+-ROCKS_JAR=`find target -name rocksdbjni*.jar`
++ROCKS_JAR=target/rocksdbjni-5.4.0-osx.jar
+#+END_SRC
+
+2. And compressors should be there in target/.
+
+#+BEGIN_SRC
+libsnappy.dylib -> /usr/local/Cellar/snappy/1.1.4/lib/libsnappy.1.dylib
+#+END_SRC
