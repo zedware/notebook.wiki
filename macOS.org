@@ -1,0 +1,24 @@
+* Install and codesign gdb
+
+#+BEGIN_SRC
+$ brew install gdb
+==> Downloading https://homebrew.bintray.com/bottles/gdb-7.12.1.sierra.bottle.1.tar.gz
+Already downloaded: /Users/zedware/Library/Caches/Homebrew/gdb-7.12.1.sierra.bottle.1.tar.gz
+==> Pouring gdb-7.12.1.sierra.bottle.1.tar.gz
+==> Caveats
+gdb requires special privileges to access Mach ports.
+You will need to codesign the binary. For instructions, see:
+
+  https://sourceware.org/gdb/wiki/BuildingOnDarwin
+
+On 10.12 (Sierra) or later with SIP, you need to run this:
+
+  echo "set startup-with-shell off" >> ~/.gdbinit
+#+END_SRC
+
+But the codesign command failed on macOS Sierra 10.12.4.
+
+#+EBGIN_SRC
+$ codesign -s gdb-cert /usr/local/Cellar/gdb/7.12.1/bin/gdb
+Trace/BPT trap: 5
+#+END_SRC
