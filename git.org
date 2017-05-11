@@ -1,0 +1,131 @@
+* Git
+
+http://www.cheat-sheets.org/#Git
+
+** git-gui
+#+BEGIN_SRC
+$ sudo yum install git-web
+$ git gui ...
+#+END_SRC
+
+** gitk
+#+BEGIN_SRC
+$ sudo yum install gitk
+$ gitk
+#+END_SRC
+
+** gitweb
+#+BEGIN_SRC
+$ sudo yum install gitweb
+$ man gitweb
+$ sudo yum install lighttpd
+$ cd ~/github/misc
+$ git instaweb
+#+END_SRC
+
+http://git-scm.com/book/
+
+** branch
+
+#+BEGIN_SRC <bash>
+$ git checkout -b dev-review origin/dev
+#+END_SRC
+
+#+NAME: <h>
+#+BEGIN_SRC <bash>
+$ git branch <your branch> // Switch to branch
+$ git pull origin master // Sync master changes inside your branch
+$ git diff --name-only master <branch> // List of the changed files
+#+END_SRC
+
+** log
+
+#+NAME: <n>
+#+BEGIN_SRC <bash>
+$ git log --merges
+#+END_SRC
+
+** diff
+
+*** 怎么diff当前branch与它的parent（以找出当前branch的所有改动。先找到它的parent的最后一次提交对应的hash值。
+
+#+NAME: <o>
+#+BEGIN_SRC <bash>
+$ git log | more 
+#+END_SRC
+
+再做diff
+
+#+NAME: <p>
+#+BEGIN_SRC <bash>
+$ git diff <hash> HEAD
+#+END_SRC
+
+*** 怎么diff给定文件的两个版本
+
+先找到文件的修改历史
+
+#+NAME: <q>
+#+BEGIN_SRC <bash>
+$ git log sql/sys_vars.cc
+#+END_SRC
+
+从中找到两个待比较的hash值，再开始比较
+
+#+NAME: <git-diff>
+#+BEGIN_SRC <bash>
+$ git diff hash1 hash2 -- sql/sys_vars.cc
+
+** 在有未决冲突时，怎么回滚掉这些未决的文件？
+
+例如：
+#+NAME: <s>
+#+BEGIN_SRC <bash>
+$ git checkout master
+sql/field.cc: needs merge
+sql/sql_show.cc: needs merge
+sql/sql_show.h: needs merge
+sql/sql_yacc.yy: needs merge
+error: you need to resolve your current index first
+#+END_SRC
+
+#+NAME: <t>
+#+BEGIN_SRC <bash>
+$ git reset --merge
+#+END_SRC
+
+** 删除未受控的本地代码
+
+#+NAME: <u>
+#+BEGIN_SRC <bash>
+$ git clean -f
+But beware... there's no going back. Use -n or --dry-run to preview the damage you'll do.
+#+END_SRC
+
+** 撤销最近的一个commit
+
+#+NAME: <w>
+#+BEGIN_SRC <bash>
+$ git reset --hard HEAD~1
+The HEAD~1 means the commit before head.
+#+END_SRC
+
+** 撤销到指定的一个commit
+#+NAME: <x>
+#+BEGIN_SRC <bash>
+$ git reset --hard <sha1-commit-id>
+#+END_SRC
+
++ 如果已经提交到了远程，则还需要push一下
+If you already pushed it, you will need to do a force push to get rid of it...
+
+#+NAME: <y>
+#+BEGIN_SRC <bash>
+$ git push origin HEAD --force
+#+END_SRC
+
+** rollback
+
+git revert <hash>
+git reset HEAD Makefile
+
