@@ -47,3 +47,18 @@ $ ./jdb_bench.sh
    #+BEGIN_SRC
    libsnappy.dylib -> /usr/local/Cellar/snappy/1.1.4/lib/libsnappy.1.dylib
    #+END_SRC
+
+* flush
+
+以 Big/Little endian 的形式保存 4 字节的整数 Key（以及 4 字节的整数 Value），持续不断的插入数据。发现两个现象：
+1. Big endian 形式的 Key 写出的 L0 级别的文件比较小，大约为 1M。 Little endian 形式的 Key 写出的 L0 级别的文件比较大，大约为 4M。
+1. Big endian 形式的 Key 写出的文件数目很多，每个大小都差不多，看起来像是没有 compact 一样。Little endian 的文件数目明显较少。
+
+从 RocksDB 的日志看到：
+
+ [default] [JOB 2] Flushing memtable with next log file: 6
+ EVENT_LOG_v1 {"time_micros": 2495769399809332, "job": 2, "event": "flush_started", "num_memtables": 1, "num_entries": 117247, "num_deletes": 0, "memory_usage": 4065400}
+
+两种方式下内存表的 memory_usage 都约为 4M，与参数配置 max_write_buffer_size 一致。但是刷出去的文件大小有明显差异。需要查找代码，分析具体原因。Status FlushJob::WriteLevel0Table()。
+
+Big endian 方式写出去的文件记录是基本有序的，因此不同的 L0 文件之间没有交集，合并到 L1 等级别的时候，文件保持了原始大小（直接拷贝了）。
