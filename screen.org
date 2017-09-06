@@ -1,6 +1,0 @@
-Change the default prefix from ^a to ^b.
-
-#+BEGIN_SRC
-$ cat ~/.screenrc
-escape ^Bb
-#+END_SRC

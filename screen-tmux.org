@@ -1,0 +1,13 @@
+Change the default prefix from ^a to ^b.
+
+#+BEGIN_SRC
+$ cat ~/.screenrc
+escape ^Bb
+#+END_SRC
+
+#+BEGIN_SRC
+$ cat ~/.tmux.conf
+set -g prefix Ctrl-a
+#+END_SRC
+
+http://blog.hawkhost.com/2010/06/28/tmux-the-terminal-multiplexer/
