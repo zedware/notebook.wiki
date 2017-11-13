@@ -78,3 +78,21 @@ Not compatible with boost 1.61.0.
 Notes:
 1. CXXFLAGS=-Woverloaded-virtual
 1. make VERBOSE=1
+
+* sysbench
+
+#+BEGIN_SRC <bash>
+$ ./sysbench --test=cpu run
+#+END_SRC
+
+#+BEGIN_SRC <bash>
+$ ./sysbench --test=fileio --file-test-mode=seqrd prepare
+$ ./sysbench --test=fileio --file-test-mode=seqrd run
+$ ./sysbench --test=fileio --file-test-mode=seqrd cleanup
+#+END_SRC
+
+#+BEGIN_SRC <bash>
+$ ./sysbench --test=tests/db/select.lua --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock prepare
+$ ./sysbench --test=tests/db/select.lua --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock run
+$ ./sysbench --test=tests/db/select.lua --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock cleanup
+#+END_SRC
