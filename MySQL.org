@@ -81,6 +81,8 @@ Notes:
 
 * sysbench
 
+https://github.com/akopytov/sysbench.git
+
 #+BEGIN_SRC <bash>
 $ ./sysbench --test=cpu run
 #+END_SRC
