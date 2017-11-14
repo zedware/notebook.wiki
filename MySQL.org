@@ -81,7 +81,15 @@ Notes:
 
 * sysbench
 
-https://github.com/akopytov/sysbench.git
+#+BEGIN_SRC <bash>
+$ git clone https://github.com/akopytov/sysbench.git
+$ brew install autotool
+$ brew install automake
+$ brew install pkg-config
+$ brew install luajit
+$ ./autogen.sh
+$ ./configure
+#+END_SRC
 
 #+BEGIN_SRC <bash>
 $ ./sysbench --test=cpu run
