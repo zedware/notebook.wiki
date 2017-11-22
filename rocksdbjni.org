@@ -48,6 +48,25 @@ $ ./jdb_bench.sh
    libsnappy.dylib -> /usr/local/Cellar/snappy/1.1.4/lib/libsnappy.1.dylib
    #+END_SRC
 
+* utility
+
+#+BEGIN_SRC
+$ brew install rocksdb
+# Assuming there is a db with <k, v> = <long in big endian, int in little endian>
+$ rocksdb_ldb dump --db=/tmp/long-int/ --hex >x
+$ head x
+0x0000000000000000 ==> 0x00000000
+0x0000000000000001 ==> 0x01000000
+0x0000000000000002 ==> 0x02000000
+0x0000000000000003 ==> 0x03000000
+0x0000000000000004 ==> 0x04000000
+0x0000000000000005 ==> 0x05000000
+0x0000000000000006 ==> 0x06000000
+0x0000000000000007 ==> 0x07000000
+0x0000000000000008 ==> 0x08000000
+0x0000000000000009 ==> 0x09000000
+#+END_SRC
+
 * flush
 
 以 Big/Little endian 的形式保存 4 字节的整数 Key（以及 4 字节的整数 Value），持续不断的插入数据。发现两个现象：
