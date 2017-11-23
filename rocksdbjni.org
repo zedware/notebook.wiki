@@ -36,10 +36,8 @@ $ make -j rocksdbjava # For rocksdbjni
 
 #+BEGIN_SRC
 $ rm -rf CMakeCache.txt CMakeFiles/
-$ CXXFLAGS="-DGFLAGS=google" cmake .
-$ make -j clean
-$ make -j check
-$ make -j rocksdbjava # For rocksdbjni
+$ CXXFLAGS="-DGFLAGS=google" LDFLAGS="-lgflags" cmake .
+$ make VERBOSE=1 -j4
 #+END_SRC
 
 * jdb_bench.sh (Sample code for macOS.)
