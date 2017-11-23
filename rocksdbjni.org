@@ -36,7 +36,7 @@ $ make -j rocksdbjava # For rocksdbjni
 
 #+BEGIN_SRC
 $ rm -rf CMakeCache.txt CMakeFiles/
-$ EXTRA_CXXFLAGS="-DGFLAGS=google" cmake .
+$ CXXFLAGS="-DGFLAGS=google" cmake .
 $ make -j clean
 $ make -j check
 $ make -j rocksdbjava # For rocksdbjni
