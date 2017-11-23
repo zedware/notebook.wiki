@@ -1,6 +1,8 @@
 * Common
 
 https://github.com/facebook/rocksdb/wiki/RocksJava-Basics
+https://github.com/facebook/rocksdb/INSTALL.md
+
 Checkout a stable branch/tag since the latest version (master) is not stable.
 
 #+BEGIN_SRC
@@ -17,10 +19,20 @@ D:\> cmake .. -G "Visual Studio 12 2013 Win64" -DJNI=1
 D:\> msbuild /m rocksdb.sln
 #+END_SRC
 
-* Linux (macOS is similar)
+* Linux
 
 #+BEGIN_SRC
 $ scl enable devtoolset-3 bash
+$ cmake ..
+$ make -j clean
+$ make -j check
+$ make -j rocksdbjava # For rocksdbjni
+#+END_SRC
+
+* MacOS
+
+#+BEGIN_SRC
+$ cmake ..
 $ make -j clean
 $ make -j check
 $ make -j rocksdbjava # For rocksdbjni
