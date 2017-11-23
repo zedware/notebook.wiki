@@ -23,7 +23,7 @@ D:\> msbuild /m rocksdb.sln
 
 #+BEGIN_SRC
 $ scl enable devtoolset-3 bash
-$ cmake ..
+$ cmake .
 $ make -j clean
 $ make -j check
 $ make -j rocksdbjava # For rocksdbjni
@@ -31,10 +31,12 @@ $ make -j rocksdbjava # For rocksdbjni
 
 * MacOS
 
-If make complains on "rt" not found, then remove "set(SYSTEM_LIBS ${CMAKE_THREAD_LIBS_INIT} rt)" from CMakeLists.txt.
+1. Remove "set(SYSTEM_LIBS ${CMAKE_THREAD_LIBS_INIT} rt)" from CMakeLists.txt if exists.
+2. Clone gflags 2.0, configure and make install it. "brew install gflags" not enough for dev.
 
 #+BEGIN_SRC
-$ cmake ..
+$ rm -rf CMakeCache.txt CMakeFiles/
+$ CXXFLAGS="-DGFLAGS" cmake .
 $ make -j clean
 $ make -j check
 $ make -j rocksdbjava # For rocksdbjni
