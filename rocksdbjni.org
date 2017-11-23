@@ -31,6 +31,8 @@ $ make -j rocksdbjava # For rocksdbjni
 
 * MacOS
 
+If make complains on "rt" not found, then remove "set(SYSTEM_LIBS ${CMAKE_THREAD_LIBS_INIT} rt)" from CMakeLists.txt.
+
 #+BEGIN_SRC
 $ cmake ..
 $ make -j clean
