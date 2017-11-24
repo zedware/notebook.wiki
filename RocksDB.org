@@ -1,7 +1,7 @@
 * Common
 
-https://github.com/facebook/rocksdb/wiki/RocksJava-Basics
 https://github.com/facebook/rocksdb/INSTALL.md
+https://github.com/facebook/rocksdb/wiki/RocksJava-Basics
 
 Checkout a stable branch/tag since the latest version (master) is not stable.
 
@@ -33,11 +33,15 @@ $ make -j rocksdbjava # For rocksdbjni
 
 1. Remove "set(SYSTEM_LIBS ${CMAKE_THREAD_LIBS_INIT} rt)" from CMakeLists.txt if exists.
 2. Clone gflags 2.0, configure and make install it. "brew install gflags" not enough for dev.
+3. brew install zlib, lz4, snappy, zstd. 
 
 #+BEGIN_SRC
 $ rm -rf CMakeCache.txt CMakeFiles/
+# gflags is needed by tools/utilities.
 $ CXXFLAGS="-DGFLAGS=google" LDFLAGS="-lgflags" cmake .
-$ make VERBOSE=1 -j4
+# @see CMakeLists.txt and thirdparty.inc to turn on features like zstd.
+$ CXXFLAGS="-DGFLAGS=google -DJEMALLOC -DZLIB -DSNAPPY -DLZ4 -DZSTD" LDFLAGS="-lgflags -ljemalloc -lz -lsnappy -llz4 -lzstd" cmake .
+$ make VERBOSE=1 -j
 #+END_SRC
 
 * jdb_bench.sh (Sample code for macOS.)
