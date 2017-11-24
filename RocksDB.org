@@ -35,11 +35,11 @@ $ make -j rocksdbjava # For rocksdbjni
 2. Clone gflags 2.0, configure and make install it. "brew install gflags" not enough for dev.
 3. brew install zlib, lz4, snappy, zstd. 
 
+gflags is needed by tools/utilities. @see CMakeLists.txt and thirdparty.inc to turn on features like zstd. Turn on the features in CMakeLists.txt: OFF => ON, or list them in command line options like below.
+
 #+BEGIN_SRC
 $ rm -rf CMakeCache.txt CMakeFiles/
-# gflags is needed by tools/utilities.
 $ CXXFLAGS="-DGFLAGS=google" LDFLAGS="-lgflags" cmake .
-# @see CMakeLists.txt and thirdparty.inc to turn on features like zstd.
 $ CXXFLAGS="-DGFLAGS=google -DJEMALLOC -DZLIB -DSNAPPY -DLZ4 -DZSTD" LDFLAGS="-lgflags -ljemalloc -lz -lsnappy -llz4 -lzstd" cmake .
 $ make VERBOSE=1 -j
 #+END_SRC
