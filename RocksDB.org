@@ -32,10 +32,9 @@ $ make -j rocksdbjava # For rocksdbjni
 * MacOS
 
 1. Remove "set(SYSTEM_LIBS ${CMAKE_THREAD_LIBS_INIT} rt)" from CMakeLists.txt if exists.
-2. Clone gflags 2.0, configure and make install it. "brew install gflags" not enough for dev.
+2. Clone gflags 2.0, configure and make install it. "brew install gflags" not enough for dev. gflags is needed by tools/utilities.
 3. brew install zlib, lz4, snappy, zstd. 
-
-gflags is needed by tools/utilities. @see CMakeLists.txt and thirdparty.inc to turn on features like zstd. Turn on the features in CMakeLists.txt: OFF => ON, or list them in command line options like below.
+4. See CMakeLists.txt and thirdparty.inc to turn on features like zstd. Turn on the features in CMakeLists.txt: OFF => ON, or list them in command line options like below.
 
 #+BEGIN_SRC
 $ rm -rf CMakeCache.txt CMakeFiles/
