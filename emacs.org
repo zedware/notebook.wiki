@@ -1,8 +1,9 @@
 * Configuration
 
 ** The simplest way
-1. Install it, e.g. https://emacsformacosx.com
-2. edit ~/.emacs
+
+1. Install it, e.g. [[https://emacsformacosx.com][https://emacsformacosx.com]]
+2. edit *~/.emacs*
 
   #+BEGIN_SRC
   ;; http://orgmode.org/manual/Installation.html#Installation
@@ -14,18 +15,18 @@
   (setq org-publish-project-alist
     '(
       ("org-notes"
-       :base-directory "~/Notes/org"
+       :base-directory "~/workspace/org"
        :base-extension "org"
-       :publishing-directory "~/Notes/publish"
+       :publishing-directory "~/workspace/publish"
        :recursive t
        :publishing-function org-html-publish-to-html
        :headline-levels 4  ; Just the default for this project.
        :auto-preamble t
        )
       ("org-static"
-      :base-directory "~/Notes/org"
+      :base-directory "~/workspace/org"
       :base-extension "css\\|js\\|png\\|jpg\\|gif\\|pdf\\|mp3\\|ogg\\|swf"
-      :publishing-directory "~/Notes/publish"
+      :publishing-directory "~/workspace/publish"
       :recursive t
       :publishing-function org-publish-attachment
       )
@@ -48,7 +49,7 @@
 
 ** The complicated way in Clojure
 
-1. Follow the steps in http://www.braveclojure.com/basic-emacs/. 
+1. Follow the steps in [[http://www.braveclojure.com/basic-emacs/][http://www.braveclojure.com/basic-emacs/]]. 
 
    Make sure to upgrade the emacs packages following the instructions in README.md.
 
@@ -60,18 +61,18 @@
   (setq org-publish-project-alist
     '(
       ("org-notes"
-       :base-directory "~/Notes/org"
+       :base-directory "~/workspace/org"
        :base-extension "org"
-       :publishing-directory "~/Notes/publish"
+       :publishing-directory "~/workspace/publish"
        :recursive t
        :publishing-function org-html-publish-to-html
        :headline-levels 4  ; Just the default for this project.
        :auto-preamble t
        )
       ("org-static"
-      :base-directory "~/Notes/org"
+      :base-directory "~/workspace/org"
       :base-extension "css\\|js\\|png\\|jpg\\|gif\\|pdf\\|mp3\\|ogg\\|swf"
-      :publishing-directory "~/Notes/publish"
+      :publishing-directory "~/workspace/publish"
       :recursive t
       :publishing-function org-publish-attachment
       )
@@ -85,16 +86,16 @@
   (setq org-startup-truncated nil)
   #+END_SRC
 
-1. Include the org-stuff.el in ~/.emacs.d/init.el.
+1. Include the org-stuff.el in *~/.emacs.d/init.el*.
 
-1. Troubles
+1. Trouble shooting
    
    + Install latest colure-mode package
 
-     https://github.com/clojure-emacs/cider/issues/1553
+     [[https://github.com/clojure-emacs/cider/issues/1553][https://github.com/clojure-emacs/cider/issues/1553]]
 
 * Move the buffer/window around
 
-https://www.emacswiki.org/emacs/buffer-move.el
+[[https://www.emacswiki.org/emacs/buffer-move.el][https://www.emacswiki.org/emacs/buffer-move.el]]
 
-Save it as ~/.emacs.d/customizations/buffer-move.el, and load it in ~/.emacs.d/init.el.
+Save it as *~/.emacs.d/customizations/buffer-move.el*, and load it in *~/.emacs.d/init.el*.
