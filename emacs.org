@@ -45,6 +45,10 @@
 
   ;; Wrap at Window Edge for org-mode 
   (setq org-startup-truncated nil)
+
+  ;; Max the frame
+  (custom-set-variables
+  '(initial-frame-alist (quote ((fullscreen . maximized)))))
   #+END_SRC
 
 ** The complicated way in Clojure
