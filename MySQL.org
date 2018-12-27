@@ -8,13 +8,13 @@
 1. http://severalnines.com/blog/mysql-docker-introduction-docker-swarm-mode-and-multi-host-networking
 
 * Installation
-http://dev.mysql.com/downloads/mysql/
+[[http://dev.mysql.com/downloads/mysql/][Official download link]]
 
 #+BEGIN_SRC
 $ wget http://dev.mysql.com/get/Downloads/MySQL-5.6/mysql-5.6.27.tar.gz
 $ wget http://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-5.7.9.tar.gz
 $ pwd
-/home/zedware/mysql-5.6.16
+/home/workspace/mysql-5.6.16
 $ cmake -DCMAKE_BUILD_TYPE=Debug -DCMAKE_INSTALL_PREFIX=/usr/local/mysql
 $ make clean; make; make install;
 
@@ -33,7 +33,22 @@ $ scripts/mysql_install_db --defaults-file=my.cnf
 $ /usr/bin/mysql_install_db --datadir=/var/lib/mysql --defaults-file=/usr/my.cnf
 #+END_SRC
 
-For 5.7/8.0: http://dev.mysql.com/doc/refman/5.7/en/data-directory-initialization-mysqld.html
+Useful cmake config options:
+
+#+BEGIN_SRC
+cmake -DCMAKE_BUILD_TYPE=Debug               \
+    -DCMAKE_INSTALL_PREFIX=/usr/local/mysql  \
+    -DMYSQL_DATADIR=/usr/local/mysql/data    \
+    -DWITH_DEBUG=1                           \
+    -DWITH_DEBUG_SYNC=1                      \
+    -DWITH_VALGRIND=1                        \
+    -DENABLED_PROFILING=1                    \
+    -DWITH_EXTRA_CHARSETS=all                \
+    -DWITH_BOOST=/usr/local/boost            \
+    -DENABLED_LOCAL_INFILE=1                 \
+#+END_SRC
+
+For 5.7/8.0: [[http://dev.mysql.com/doc/refman/5.7/en/data-directory-initialization-mysqld.html][Initialization of data dir]]
 
 #+BEGIN_SRC
 $ bin/mysqld --defaults-file=my.cnf --initialize-insecure
@@ -65,9 +80,13 @@ cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
 make -j
 #+END_SRC
 
-If lz4 is missing, visit [[http://cyan4973.github.io/lz4/][lz4]].
+1. If lz4 is missing, visit [[http://cyan4973.github.io/lz4/][lz4]].
+1. Windows not supported.
+1. With RocksDB
+1. Depends on boost, zstd etc.
+1. Configure ZSTD with path: cmake . -DWITH_ZSTD=/usr
 
-* Oracle MySQL 8.0.0
+* Oracle MySQL 8.0
 
 The official steps: [[http://dev.mysql.com/doc/refman/8.0/en/source-installation.html][build steps]].
 
@@ -78,6 +97,12 @@ Not compatible with boost 1.61.0.
 Notes:
 1. CXXFLAGS=-Woverloaded-virtual
 1. make VERBOSE=1
+1. make help
+
+* MariaDB 10.x
+
+[[https://mariadb.org/wp-content/uploads/2018/02/New-Contributor-Presentation-NY-2018.pdf][New contributer presentation]]
+[[https://mariadb.org/wp-content/uploads/2018/02/Lets-talk-Database-Optimizers.pdf][Optimizer]]
 
 * sysbench
 
@@ -105,4 +130,55 @@ $ ./sysbench --test=fileio --file-test-mode=seqrd cleanup
 $ ./sysbench --test=tests/db/select.lua --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock prepare
 $ ./sysbench --test=tests/db/select.lua --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock run
 $ ./sysbench --test=tests/db/select.lua --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock cleanup
+#+END_SRC
+
+* Install boost from source by hand
+
+https://stackoverflow.com/questions/27848105/how-to-force-compilation-of-boost-to-use-fpic
+
+Official MySQL only need boost include headers, if want boost *.so, build it.
+
+1. Download the source code of boost from boost.org.
+2. Unzip it and build it with bjam. Make sure to add -fPIC if want to use boost
+   in your own *.so.
+
+#+BEGIN_SRC
+$ sudo ./bjam cxxflags=-fPIC cflags=-fPIC -a ... install
+#+END_SRC
+
+* List make target and install only part of them
+
+Handwriting Makefiles is hard to get the targets. But CMake generated Makefiles are easy: just call `make help'.
+
+#+BEGIN_SRC
+$ make help
+$ make list_install_components
+Available install components are: "Client" "DebugBinaries" "Development" "Documentation" "Info" "ManPages" "Readme" "Router" "Server" "Server_Scripts" "SharedLibraries" "SupportFiles" "Test" "TestReadme" "Unspecified"
+$ cmake -DCOMPONENT="Server" -P cmake_install.cmake
+#+END_SRC
+
+* Bison/Flex generated files not found or not up-to-date
+
+#+BEGIN_SRC
+$ cd bld-release
+$ touch ../sql/*yy*
+$ make VERBOSE=1 GenServerSource
+#+END_SRC
+
+* Windows 
+
+#+BEGIN_SRC
+C:\> cmake -G "Visual Studio 15 2017 Win64" -DDOWNLOAD_BOOST=1 -DWITH_BOOST=C:\Tools\boost .
+#+END_SRC
+
+* ps with thread names
+
+#+BEGIN_SRC
+$ ps H -C mysqld -o 'pid tid cmd comm' | grep 'bin\/mysqld'
+#+END_SRC
+
+* Valgrind
+
+#+BEGIN_SRC
+$ ./mtr --suite=xxx --max-test-fail=0 --valgrind-mysqld --valgrind-option=--leak-check=full --valgrind-option=--gen-suppressions=all --valgrind-option=--track-origins=yes --valgrind-option=-v
 #+END_SRC
