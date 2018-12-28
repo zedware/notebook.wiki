@@ -2,12 +2,20 @@
 
 ** The simplest way
 
-1. Install it, e.g. [[https://emacsformacosx.com][https://emacsformacosx.com]]
+1. Install it from [[https://emacsformacosx.com][https://emacsformacosx.com]]
 2. edit *~/.emacs*
 
   #+BEGIN_SRC
   ;; http://orgmode.org/manual/Installation.html#Installation
   (package-initialize)
+
+  ;; Hint when exceed 80 columns using whitespace-mode.
+  (require 'whitespace) 
+  (setq whitespace-line-column 80)
+  (setq whitespace-style '(face lines-tail)) 
+  (add-hook 'org-mode-hook 'whitespace-mode)
+  ;; Also and a ruler at the top of the window.
+  (add-hook 'org-mode-hook 'ruler-mode)
 
   ;; org publish
   ;; http://orgmode.org/worg/org-tutorials/org-publish-html-tutorial.html
@@ -59,7 +67,7 @@
 
 1. Add my org stuff in its own file: ~/.emacs.d/customization/org-stuff.el
 
-     #+BEGIN_SRC
+  #+BEGIN_SRC
   ;; org publish
   (require 'ox-publish)
   (setq org-publish-project-alist
@@ -92,14 +100,10 @@
 
 1. Include the org-stuff.el in *~/.emacs.d/init.el*.
 
-1. Trouble shooting
+1. Troubleshooting
    
-   + Install latest colure-mode package
+   + Install latest colure-mode package, see [[https://github.com/clojure-emacs/cider/issues/1553][issue]]
 
-     [[https://github.com/clojure-emacs/cider/issues/1553][https://github.com/clojure-emacs/cider/issues/1553]]
-
-* Move the buffer/window around
-
-[[https://www.emacswiki.org/emacs/buffer-move.el][https://www.emacswiki.org/emacs/buffer-move.el]]
+* Move the buffer/window around per [[https://www.emacswiki.org/emacs/buffer-move.el][https://www.emacswiki.org/emacs/buffer-move.el]]
 
 Save it as *~/.emacs.d/customizations/buffer-move.el*, and load it in *~/.emacs.d/init.el*.
