@@ -14,7 +14,7 @@
   (setq whitespace-line-column 80)
   (setq whitespace-style '(face lines-tail)) 
   (add-hook 'org-mode-hook 'whitespace-mode)
-  ;; Also and a ruler at the top of the window.
+  ;; Also add a ruler at the top of the window.
   (add-hook 'org-mode-hook 'ruler-mode)
 
   ;; org publish
