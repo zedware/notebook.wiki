@@ -1,16 +1,23 @@
 * .vimrc
 
-http://stackoverflow.com/questions/23976517/vim-find-command-how-to-list-all-matched-files
+[[http://stackoverflow.com/questions/23976517/vim-find-command-how-to-list-all-matched-files][Stack Overflow]]
 
 #+BEGIN_SRC
 set nu
-set ts=4
-set sw=4
+set ts=2
+set sw=2
 set expandtab
 set paste
 set hlsearch
 set path+=**
+
 syntax on
+
+" Even use 2 for Python
+autocmd FileType python setlocal shiftwidth=2 tabstop=2
+
+" Spell check for git commit
+autocmd Filetype gitcommit setlocal spell " textwidth=72
 
 " ctags
 let Tlist_Ctags_Cmd = "/usr/bin/ctags"
