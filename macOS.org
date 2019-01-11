@@ -1,3 +1,24 @@
+1. VNC
+
+   Install VNC for Ubuntu etc. and start it.
+   Finder -> CMD + K, launch remote desktop client with vnc://ip:port.
+
+1. Microsoft Remote Desktop
+
+   Visit Microsoft to download the latest version.
+
+1. ssh to github.com through proxy
+
+#+BEGIN_SRC
+   $ brew install corkscrew
+#+END_SRC
+
+   Edit ~/.ssh/config, and add in Github's section:
+
+#+BEGIN_SRC
+ProxyCommand /usr/local/bin/corkscrew proxy-server-ip port %h %p
+#+END_SRC
+
 * Install and codesign gdb
 
 #+BEGIN_SRC
