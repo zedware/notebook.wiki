@@ -1,3 +1,5 @@
+* screen
+
 Change the default prefix from ^a to ^b.
 
 #+BEGIN_SRC
@@ -5,5 +7,9 @@ $ cat ~/.screenrc
 escape ^Bb
 #+END_SRC
 
-https://wiki.archlinux.org/index.php/tmux
-http://blog.hawkhost.com/2010/06/28/tmux-the-terminal-multiplexer/
+* tmux
+
+[[https://wiki.archlinux.org/index.php/tmux][What is tmux]], 
+[[http://blog.hawkhost.com/2010/06/28/tmux-the-terminal-multiplexer/][How to use tmux]]
+
+Want to create multiple windows and login to remote ssh server automatically? See [[https://github.com/zedware/notebook/blob/master/tmux-new-windows.sh][tmux-new-windows.sh]].
