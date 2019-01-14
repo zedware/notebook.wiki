@@ -1,0 +1,70 @@
+
+Ubuntu on Windows
+
+* Installation
+
+Turn on [[https://docs.microsoft.com/en-us/windows/wsl/about][the developer mode]] or download and run ./Ubuntu.appx.
+
+* Config
+
+1. Make bash color scheme the same as Ubuntu.
+
+   [[https://medium.com/@jgarijogarde/make-bash-on-ubuntu-on-windows-10-look-like-the-ubuntu-terminal-f7566008c5c2][Make Bash on Ubuntu on Windows 10 Look Like the Ubuntu Terminal]] 
+
+2. Chinese Fonts
+
+   [[https://www.zhihu.com/question/46967766][How to download and set Microsoft YaHei Mono]], [[https://github.com/Microsoft/BashOnWindows/files/1362006/Microsoft.YaHei.Mono.zip][Microsoft YaHei Mono.zip.]]
+
+* Proxy
+
+   [[https://help.ubuntu.com/community/AptGet/Howto#Setting_up_apt-get_to_use_a_http-proxy][http-proxy]].
+
+1. Config http_proxy, https_proxy environment variables in ~/.bash_profile
+1. For sudo apt to work, edit /etc/sudoers, add: 
+
+#+BEGIN_SRC
+Defaults env_keep = "http_proxy https_proxy ftp_proxy"
+#+END_SRC
+
+* Useful tools in bash
+
+Most of them works (tmux, jdk) except perf etc.
+
+* X Windows
+
+1. Install X server like [[https://sourceforge.net/projects/xming/][xming]]
+1. Install and run X11 applications
+
+#+BEGIN_SRC
+# apt-get install x11-apps
+$ export DISPLAY=:0
+$ xeyes&
+#+END_SRC
+
+If want to display the ssh-ed server's GUI to local desktop, edit its 
+/etc/ssh/sshd_config, turn X11Forwarding on and X11UseLocalHost off.
+Or install vncserver on the server, and run vnc viewer on desktop PC.
+
+* Known limitations of bash
+
+Hotkeys like C-c, C-v, C-ins, S-ins not work.
+
+* Upgrade Ubuntu
+
+[[http://wsl-guide.org/en/latest/update.html][Upgrade Ubuntu]]
+
+Because WSL uses the standard Ubuntu installation, upgrading your 
+packages should look very familiar:
+
+#+BEGIN_SRC
+$ sudo apt-get update
+$ sudo apt-get upgrade
+#+END_SRC
+
+You can aso upgrade to the latest version of Ubuntu with the following 
+command (caution, this will take quite some time)!:
+
+#+BEGIN_SRC
+$ sudo -S apt-mark hold procps strace sudo
+$ sudo -S env RELEASE_UPGRADER_NO_SCREEN=1 do-release-upgrade
+#+END_SRC
