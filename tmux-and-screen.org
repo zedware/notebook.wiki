@@ -1,3 +1,10 @@
+* tmux
+
+[[https://wiki.archlinux.org/index.php/tmux][What is tmux]], 
+[[http://blog.hawkhost.com/2010/06/28/tmux-the-terminal-multiplexer/][How to use tmux]]
+
+Want to create multiple windows and login to remote ssh server automatically? See [[https://github.com/zedware/notebook/blob/master/tmux-new-windows.sh][tmux-new-windows.sh]].
+
 * screen
 
 Change the default prefix from ^a to ^b.
@@ -6,10 +13,3 @@ Change the default prefix from ^a to ^b.
 $ cat ~/.screenrc
 escape ^Bb
 #+END_SRC
-
-* tmux
-
-[[https://wiki.archlinux.org/index.php/tmux][What is tmux]], 
-[[http://blog.hawkhost.com/2010/06/28/tmux-the-terminal-multiplexer/][How to use tmux]]
-
-Want to create multiple windows and login to remote ssh server automatically? See [[https://github.com/zedware/notebook/blob/master/tmux-new-windows.sh][tmux-new-windows.sh]].
