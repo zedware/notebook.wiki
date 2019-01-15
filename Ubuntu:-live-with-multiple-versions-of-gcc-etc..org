@@ -1,0 +1,58 @@
+Live with multiple gcc/g++ 
+
+1. Read first
+
+   https://askubuntu.com/questions/26498/how-to-choose-the-default-gcc-and-g-version.
+
+1. Remove the alternatives.
+
+   #+BEGIN_SRC
+   for x in gcc g++ x86_64-linux-gnu-gcc x86_64-linux-gnu-g++ gcc-ar gcc-nm gcc-ranlib gcov gcov-dump gcov-tool
+   do
+     sudo update-alternatives --remove-all $x
+   done
+   #+END_SRC
+
+1. Install all of the versions
+
+   #+BEGIN_SRC
+   $ sudo apt-get install gcc-4.8 gcc-5 gcc-7 gcc-6 gcc-8 g++-4.8 g++-5 g++-6 g++-7 g++-8
+   #+END_SRC
+
+1. Update the alternatives.
+
+   #+BEGIN_SRC
+   for x in gcc g++ x86_64-linux-gnu-gcc x86_64-linux-gnu-g++ gcc-ar gcc-nm gcov gcov-dump gcov-tool
+   do
+     priority=0
+     for version in 4.8 5 6 7 8
+     do
+       priority=$(($priority + 10))
+       sudo update-alternatives --install /usr/bin/$x $x /usr/bin/$x-$version $priority
+     done
+   done
+
+   sudo update-alternatives --install /usr/bin/ranlib ranlib /usr/bin/x86_64-linux-gnu-ranlib 10
+   #+END_SRC
+
+1. Change the default gcc/g++ when needed:
+
+   #+BEGIN_SRC
+   for x in gcc g++ x86_64-linux-gnu-gcc x86_64-linux-gnu-g++ gcc-ar gcc-nm gcov gcov-dump gcov-tool
+   do
+     sudo update-alternatives --config $x
+   done
+   #+END_SRC
+
+1. Notes
+
+   Not found: gcc-ar-4, gcc-nm-4, gcov-dump-4, gcov-tool-4. 
+
+   #+BEGIN_SRC
+   gcc-ar, gcc-ar-5, gcc-ar-7 are 2.26.1
+   gcc-nm, gcc-nm-4, gcc-nm-7 are 2.26.1.
+   gcov-dump-5, gcov-dump-7 are 5 and 7.
+   gcov-tool-5, gcov-tool-7 are 5 and 7.
+   #+END_SRC
+
+1. The same logic can be applied to other software like bison etc. 
