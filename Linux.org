@@ -9,3 +9,11 @@
 #+BEGIN_SRC
 $ sudo pmap -x <pid>
 #+END_SRC
+
+* LSI MegaRAID
+
+#+BEGIN_SRC
+# rpm -i /tmp/MegaCli-8.07.06-1.noarch.rpm
+# /opt/MegaRAID/MegaCli/MegaCli64 -LdPdInfo -aALL
+# smartctl -a -d megaraid,29 /dev/sda
+#+END_SRC
