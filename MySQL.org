@@ -139,12 +139,15 @@ https://stackoverflow.com/questions/27848105/how-to-force-compilation-of-boost-t
 Official MySQL only need boost include headers, if want boost *.so, build it.
 
 1. Download the source code of boost from boost.org.
-2. Unzip it and build it with bjam. Make sure to add -fPIC if want to use boost
-   in your own *.so.
+2. Unzip it and build it. Make sure to add -fPIC if want to use boost in your own *.so.
 
 #+BEGIN_SRC
-$ sudo ./bjam cxxflags=-fPIC cflags=-fPIC -a ... install
+$ cd path/to/boost_1_67_0
+$ ./bootstrap.sh --help
+$ ./bootstrap.sh --prefix=path/to/installation/prefix --with-icu
+$ ./b2 toolset=clang cxxflags=-fPIC cflags=-fPIC install
 #+END_SRC
+
 
 * List make target and install only part of them
 
