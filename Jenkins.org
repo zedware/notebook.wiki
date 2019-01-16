@@ -1,0 +1,88 @@
+* Installation
+
+1. Download the latest stable version.
+2. scp to the server and install it.
+3. Install plugins like email-ext, git etc.
+4. Make sure to set ssh port to 22 for gitlab, if the default port is not 22.
+   
+    #+BEGIN_SRC
+    $ grep Port /etc/ssh/ssh*_config
+
+    $ cat ~/.ssh/ssh_config
+    Host *
+      Port 22
+    #+END_SRC
+
+* Dependencies
+
+Jenkins plugins can be instaled online or offline. Offline mode is tedious.
+
+Download plugins from https://updates.jenkins-ci.org/download/plugins/.
+
+Install them according to the top-sort order.
+
+#+BEGIN_SRC
+
+email-ext-recipients-column: javadoc maven-plugin
+
+emailext-template: email-ext
+
+===
+
+email-ext: junit mailer token-macro matrix-project structs script-security
+
+matrix-project: junit
+
+junit: workflow-api script-security script-security-api structs
+
+maven-plugin: apache-httpcomponents-client-4-api jsch
+
+===
+
+git: git-client workflow-scm-step
+
+jsch: ssh-credentials
+
+ssh-credentials: credentials
+
+mailer: display-url-api
+
+workflow-api: scm-api
+
+token-macro: workflow-step-api
+
+workflow-step-api: structs
+
+===
+
+postbuildscipt: none
+
+git-client: none
+
+workflow-scm-step: none
+
+credentials: none
+
+apache-httpcomponents-client-4-api: none
+
+javadoc: none
+
+display-url-api: none
+
+scm-api: none
+
+script-security: none
+
+structs: none
+#+END_SRC
+
+* Tasks
+
+#+BEGIN_SRC
+$PROJECT_NAME- Build # $BUILD_NUMBER - $BUILD_STATUS:<BR>
+<BR>
+Build warning(s), error(s) and test failure(s):<BR>
+${BUILD_LOG_REGEX,regex="(CMake Warning at |warning: |error: |Completed: Failed |Failing test)", showTruncatedLines=false, matchedLineHtmlStyle="color:#FF0000", defaultValue="nothing"}
+<BR>
+Check console output at $BUILD_URL to view the details.<BR>
+#+END_SRC
