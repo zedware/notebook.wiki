@@ -129,3 +129,57 @@ $ git push origin HEAD --force
 git revert <hash>
 git reset HEAD Makefile
 
+** clang-format and git
+
+https://mirrors.edge.kernel.org/pub/software/scm/git/docs/gitattributes.html
+
+From a clean working directory:
+
+#+BEGIN_SRC
+$ echo "* text=auto" >.gitattributes
+$ git add --renormalize .
+$ git status # Show files that will be normalized
+$ git commit -m "Introduce end-of-line normalization"
+#+END_SRC
+
+1. Update .gitattributes with *.cpp filter=codeformat:
+
+   #+BEGIN_SRC
+   # All MySQL code is auto-formatted using clang-format.
+   *.c filter=codeformat
+   *.cc filter=codeformat
+   *.cpp filter=codeformat
+   *.h filter=codeformat
+   *.hpp filter=codeformat
+   *.i filter=codeformat
+   *.ic filter=codeformat
+   #+END_SRC
+
+2. git config
+
+   #+BEGIN_SRC
+   $ cat .gitconfig
+   ...
+   [filter "codeformat"]
+   <tab>clean = clang-format --assume-filename=%f --style=file
+   [merge]
+   <tab>renormalize = true
+   #+END_SRC
+
+1. MySQL's .gitconfig says:
+
+   #+BEGIN_SRC
+   # To automatically add this to your git config so that “git add” and
+   # “git merge” automatically run clang-format, use
+   #
+   #   git config --local include.path ../.gitconfig
+   #+END_SRC
+
+   But, for submodules, it doesn't work. Can add the contents of .gitconfig above into:
+
+   $topdir/.git/modules/<module-name>/config
+
+   #+BEGIN_SRC
+   git config --local filter.codeformat.clean 'clang-format --assume-filename=%f --style=file'
+   git config --local filter.codeformat.smudge 'clang-format --assume-filename=%f --style=file'
+   #+END_SRC
