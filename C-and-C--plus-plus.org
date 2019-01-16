@@ -2,6 +2,89 @@
 ** Move ctor and move operator
 [[http://blog.smartbear.com/c-plus-plus/c11-tutorial-introducing-the-move-constructor-and-the-move-assignment-operator/]]
 
+** class and typename
+
+Stanley Lippman's answer: https://blogs.msdn.microsoft.com/slippman/2004/08/11/why-c-supports-both-class-and-typename-for-type-parameters/
+
+** rvalue etc.
+
+1. The best article is: http://thbecker.net/articles/rvalue_references/section_01.html
+1. Good for the history : https://blog.smartbear.com/development/c11-tutorial-explaining-the-ever-elusive-lvalues-and-rvalues/
+1. Start from example programs: https://eli.thegreenplace.net/2011/12/15/understanding-lvalues-and-rvalues-in-c-and-c/
+1. Good for 5 types of values: https://www.justsoftwaresolutions.co.uk/cplusplus/core-c++-lvalues-and-rvalues.html
+
+Graph generated from:
+
+#+INCLUDE: "./rvalue.dot" src bash
+
+#+BEGIN_SRC
+digraph values {
+  "C++11 values" -> lvalues, rvalues;
+  lvalues -> glvalues;
+  rvalues -> xvalues, prvalues;
+  xvalues -> glvalues;
+}
+#+END_SRC
+
+using dot:
+
+#+BEGIN_SRC
+$ dot -Tpng rvalue.dot > rvalue.png
+#+END_SRC
+
+and then view it using eog:
+
+#+BEGIN_SRC
+$ eog rvalue.png
+#+END_SRC
+
+#+CAPTION: C++ values
+#+ATTR_HTML: :alt rvalue :align left
+[[./images/rvalue.png]]
+
+** smart pointers
+
+https://www.codeproject.com/Articles/541067/Cplusplus-Smart-Pointers
+
+* addr2line vs. ASLR vs. pie
+
+https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=860394
+
+要关闭 pie，不然地址是 position independent 的。
+
+$ g++ -no-pie -g 
+
+另外，ASLR 打开的时候，pie 的文件的地址会随机化。
+
+ASLR can be disabled globally with sysctl:
+
+    #+BEGIN_SRC
+    $ sudo sysctl -w kernel.randomize_va_space=0
+    #+END_SRC
+
+Or with a boot argument:
+
+    #+BEGIN_SRC
+    norandmaps
+    #+END_SRC
+
+Or (preferrably) locally for the process you are interested:
+
+    #+BEGIN_SRC
+    $ setarch `uname -m` -R /some/program
+    #+END_SRC
+
+Often it is convenient to use the above command with /bin/bash so as to
+quickly create a non-randomized environment for yourself.
+
+ASLR 即使被关掉了，pie 的文件还是会被加载到固定的地址，但是这个地址还不是我们想要的。
+
+You can view the loaded offsets using the dynamic loader:
+
+   #+BEGIN_SRC
+   $ LD_TRACE_PRELINKING=1 /some/program | grep '=>'
+   #+END_SRC
+
 * Why excessive virtual memory?
 
 The typical case is found the VM values list by `top' is much larger than expected. For example, VM is 18G, RES is 4G, subtract the stack size used by each thread (which is malloc-ed), there are 8G. On x64, each core consumes eight 64M. To calculate, 16 cores * 8 * 64M = 8G. Using pmap and cat/proc/<pid>/smaps, there are many 65404K blocks. On a x64 box,  there are 124.
