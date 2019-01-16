@@ -1,0 +1,35 @@
+* Online install
+
+   Use pip etc.
+
+* Offline install
+
+1. Search python modules at https://pypi.org/
+1. Download the source packages xxx.tar.gz
+1. Copy to destination machine
+1. Untar it and mv to /usr/lib/python2.7/site-packages
+1. cd site-packages/xxx
+1. sudo python setup.py install
+
+If found dependencies and hang on download, install it by hand recursively :-(
+
+#+BEGIN_SRC
+requests: certifi urllib3 idna chardet
+
+pycrypto: ?
+
+#+END_SRC
+
+* SimpleHTTPServer
+
+1. python 2.x
+
+   /usr/lib/python2.7/SimpleHTTPServer.py
+
+2. python 3.x
+
+   renamed to http.server
+
+#+BEGIN_SRC   
+$ python -m SimpleHTTPServer
+#+END_SRC
