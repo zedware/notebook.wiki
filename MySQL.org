@@ -139,7 +139,10 @@ https://stackoverflow.com/questions/27848105/how-to-force-compilation-of-boost-t
 Official MySQL only need boost include headers, if want boost *.so, build it.
 
 1. Download the source code of boost from boost.org.
-2. Unzip it and build it. Make sure to add -fPIC if want to use boost in your own *.so.
+2. Read the installation guide in index.html.
+3. Unzip it and build it. 
+   a) Make sure to add -fPIC if want to use boost in your own *.so.
+   b) Create the destination dir first to avoid potential privileges problems.
 
 #+BEGIN_SRC
 $ cd path/to/boost_1_67_0
