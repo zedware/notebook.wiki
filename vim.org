@@ -4,7 +4,7 @@
 
 * Color scheme
 
-在~/.vimrc中加入：colorscheme murphy，改变配色方案：[[http://blog.csdn.net/linuxzhouying/article/details/6971628]]
+~/.vimrc: colorscheme murphy, [[http://blog.csdn.net/linuxzhouying/article/details/6971628]]
 
 #+NAME: <color>
 #+BEGIN_SRC <bash>
@@ -57,7 +57,7 @@ endif
 
 * .h和.cpp切换
 
-[[http://m.blog.csdn.net/blog/zhangsming/42652695]], 下载插件a.vim到~/.vim/plugin/a.vim，重启vim即可。该网页的a.vim有增强。
+下载插件 [[https://github.com/vim-scripts/a.vim/blob/master/plugin/a.vim][a.vim]] 到 ~/.vim/plugin/a.vim，重启 vim 即可。
 
 #+BEGIN_SRC
 :A 头文件／源文件切换。或者Ctrl+^也可以。
