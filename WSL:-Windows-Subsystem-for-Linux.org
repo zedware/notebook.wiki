@@ -68,3 +68,20 @@ command (caution, this will take quite some time)!:
 $ sudo -S apt-mark hold procps strace sudo
 $ sudo -S env RELEASE_UPGRADER_NO_SCREEN=1 do-release-upgrade
 #+END_SRC
+
+* Difference between drvfs and lxfs
+
+The fstype of Windows is drvfs, while that of Ubuntu is lxfs.
+As for MySQL, the data dir should locate on lxfs, if not, 
+and put it on /mnt/C/ etc., fdatasync() will report errors,
+like errno=5.
+
+#+BEGIN_SRC
+1. ./mysql-test-run.pl -boot-gdb # start mysqld under gdb
+2. break at my_fsync
+3. continue to see the error of fdatasync
+4. verify the fs of the data path
+#+END_SRC
+
+Found it by comparing the strace of a test program and mysqld,
+then verified by the upper steps.
