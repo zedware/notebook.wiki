@@ -89,12 +89,10 @@ make -j
 * Oracle MySQL 8.0
 
 The official steps: [[http://dev.mysql.com/doc/refman/8.0/en/source-installation.html][build steps]].
-
-** boost 1.60
-Add -DWITH_BOOST=/usr/local/boost_1_60_0 to cmake.
-Not compatible with boost 1.61.0.
+Each minor version may depend on different version of boost. For example, the earlier versions want 1.60, and is not compatible with boost 1.61.0, while 8.0.13 want boost>=1.67.0, 8.0.14 wants 1.68.0 or above.
 
 Notes:
+1. Add -DWITH_BOOST=/usr/local/boost_1_60_0
 1. CXXFLAGS=-Woverloaded-virtual
 1. make VERBOSE=1
 1. make help
