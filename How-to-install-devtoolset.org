@@ -1,3 +1,8 @@
+* devtoolset-7 for centos
+
+https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/
+
+* devtoolset-2/3/4 for C++11 
 
 Read the excellent summary here [[https://gist.github.com/stephenturner/e3bc5cfacc2dc67eca8b][link]].
 
