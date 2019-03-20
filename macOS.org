@@ -39,7 +39,7 @@ On 10.12 (Sierra) or later with SIP, you need to run this:
 
 But the codesign command failed on macOS Sierra 10.12.4.
 
-#+EBGIN_SRC
+#+BEGIN_SRC
 $ codesign -s gdb-cert /usr/local/Cellar/gdb/7.12.1/bin/gdb
 Trace/BPT trap: 5
 #+END_SRC
