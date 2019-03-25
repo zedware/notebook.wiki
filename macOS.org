@@ -27,3 +27,8 @@ ProxyCommand /usr/local/bin/corkscrew proxy-server-ip port %h %p
 #+BEGIN_SRC
 $ brew install gdb
 #+END_SRC
+
+  Even if the installation and codesign of gdb are passed, there may still be some unexpected failures.
+  The latest try is gdb 8.2.x does not work, while gdb 8.0.1 works. 
+  
+  Use LLDB instead. Never go back to gdb on macOS.
