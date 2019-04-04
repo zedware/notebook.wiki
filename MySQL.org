@@ -104,6 +104,8 @@ Notes:
 
 * sysbench
 
+Since MySQL 8.0 use caching_sha2_password by default, to make sure sys bench works, install libmysqlclient to the default path or tell sysbench to use which libmysqlclient when configure: --with-mysql-libs, --with-mysql-includes. See https://dev.mysql.com/doc/refman/8.0/en/caching-sha2-pluggable-authentication.html
+
 #+BEGIN_SRC <bash>
 $ git clone https://github.com/akopytov/sysbench.git
 $ brew install autotool
@@ -114,6 +116,8 @@ $ ./autogen.sh
 $ ./configure
 $ make -j8 && sudo make install
 #+END_SRC
+
+** 0.x series
 
 #+BEGIN_SRC <bash>
 $ cd /usr/local/bin
@@ -130,6 +134,12 @@ $ ./sysbench --test=fileio --file-test-mode=seqrd cleanup
 $ ./sysbench --test=tests/db/select.lua --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock prepare
 $ ./sysbench --test=tests/db/select.lua --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock run
 $ ./sysbench --test=tests/db/select.lua --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock cleanup
+#+END_SRC
+
+** 1.0 series
+
+#+BEGIN_SRC
+$ sysbench --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock /usr/local/share/sysbench/oltp_read_only.lua prepare 
 #+END_SRC
 
 * Install boost from source by hand
