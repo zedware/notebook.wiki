@@ -112,9 +112,11 @@ $ brew install pkg-config
 $ brew install luajit
 $ ./autogen.sh
 $ ./configure
+$ make -j8 && sudo make install
 #+END_SRC
 
 #+BEGIN_SRC <bash>
+$ cd /usr/local/bin
 $ ./sysbench --test=cpu run
 #+END_SRC
 
