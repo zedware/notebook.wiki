@@ -139,7 +139,7 @@ $ ./sysbench --test=tests/db/select.lua --mysql-db=test --mysql-user=root --mysq
 ** 1.0 series
 
 #+BEGIN_SRC
-$ sysbench --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock /usr/local/share/sysbench/oltp_read_only.lua prepare 
+$ /usr/local/share/sysbench/oltp_read_only.lua --mysql-db=test --mysql-user=root --mysql-socket=/usr/local/mysql/mysql.sock prepare 
 #+END_SRC
 
 * Install boost from source by hand
