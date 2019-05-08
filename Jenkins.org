@@ -86,3 +86,32 @@ ${BUILD_LOG_REGEX,regex="(CMake Warning at |warning: |error: |Completed: Failed 
 <BR>
 Check console output at $BUILD_URL to view the details.<BR>
 #+END_SRC
+
+* Add new node
+
+1. 需要在 Jenkins 的管理页面增加一个 Node。假设以 JNLP 方式启动代理。
+
+1. 在 Node 上准备工作目录和代理。
+
+   #+BEGIN_SRC 
+   $ sudo mkdir -p /data/jenkins
+   $ sudo chown -R yourname:yourgroup /data/jenkins/
+
+   $ sudo ln -s /data/jenkins /var/lib/jenkins
+   $ sudo chown -R yourname:yourgroup /var/lib/jenkins
+   #+END_SRC
+
+1. 从 Jenkins 管理页面下载 agent.jar 到 /data/jenkins。
+1. 写个类似下面的脚本，启动 agent：
+
+   #+BEGIN_SRC 
+   $ more run.sh 
+   #!/usr/bin/env bash
+   java -jar agent.jar -jnlpUrl http://jenkins/computer/XXX/slave-agent.jnlp -secret YYY 
+   #+END_SRC
+
+1. 启动脚本或完善一下做到 crontab 里头。
+
+#+BEGIN_SRC 
+$ nohup run.sh 
+#+END_SRC
