@@ -1,13 +1,28 @@
-1. VNC
+* Password policy
+
+    Where is the command?
+
+    #+BEGIN_SRC
+    $ whereis pwpolicy
+    /usr/bin/pwpolicy
+    #+END_SRC
+
+    Wanna reset it?
+
+    #+BEGIN_SRC
+    $ sudo pwpolicy -clearaccountpolicies
+    #+END_SRC
+
+* VNC
 
    Install VNC for Ubuntu etc. and start it.
    Finder -> CMD + K, launch remote desktop client with vnc://ip:port.
 
-1. Microsoft Remote Desktop
+* Microsoft Remote Desktop
 
    Visit Microsoft to download the latest version.
 
-1. ssh to github.com through proxy
+* ssh to github.com through proxy
 
     #+BEGIN_SRC
     $ brew install corkscrew
