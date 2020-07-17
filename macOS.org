@@ -1,3 +1,23 @@
+* Disable auto launchers, such as annoying Adobe Create Cloud 
+
+    Get the list.
+
+    #+BEGIN_SRC
+    $ launchctl list | grep adobe
+    #+END_SRC
+
+    To disable it.
+ 
+    #+BEGIN_SRC
+    $ launchctl unload -w /Library/LaunchAgents/com.adobe.AdobeCreativeCloud.plist
+    #+END_SRC
+
+    To enable it.
+
+    #+BEGIN_SRC
+    $ launchctl load -w /Library/LaunchAgents/com.adobe.AdobeCreativeCloud.plist
+    #+END_SRC
+
 * Password policy
 
     Where is the command?
