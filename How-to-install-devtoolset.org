@@ -1,8 +1,12 @@
-* devtoolset-7 for centos
+* Ubuntu?
+
+https://linuxconfig.org/how-to-switch-between-multiple-gcc-and-g-compiler-versions-on-ubuntu-20-04-lts-focal-fossa
+
+* CentOS: devtoolset-7
 
 https://www.softwarecollections.org/en/scls/rhscl/devtoolset-7/
 
-* devtoolset-2/3/4 for C++11 
+* CentOS: devtoolset-2/3/4 for C++11 
 
 Read the excellent summary here [[https://gist.github.com/stephenturner/e3bc5cfacc2dc67eca8b][link]].
 
