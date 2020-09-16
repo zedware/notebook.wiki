@@ -17,3 +17,12 @@ $ sudo pmap -x <pid>
 # /opt/MegaRAID/MegaCli/MegaCli64 -LdPdInfo -aALL
 # smartctl -a -d megaraid,29 /dev/sda
 #+END_SRC
+
+* tee and color control
+
+Unbuffer and tee can show log on screen and save it into file. But the file contains control chacacters. To overcome it, use a script to remove the control chacaters. Another way is to view is with `less'. The content of `nocolor' is "sed -i -e 's/\x1B\[[0-9A-Za-z]\{1,\}\x1B\[K//g' -e 's/\x1B\[K//g' build.log".
+
+#+BEGIN_SRC
+$ unbuffer make -j 2>&1 | tee build.log
+$ nocolor build.log
+#+END_SRC
