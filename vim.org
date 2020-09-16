@@ -1,3 +1,90 @@
+* Vim8 and YCM etc
+
+1. Install Vim8
+
+   [[https://github.com/vim/vim/releases][Official Release]]
+
+   For MacOS, replace default vim: $ brew install vim --with-override-system-vi --with-lua
+
+   See also the crash bug of vim: https://github.com/Valloric/YouCompleteMe/issues/3271
+
+1. Install Vundle & YouCompleteMe
+
+   [[http://unixnme.blogspot.com/2017/03/how-to-install-youcompleteme-vim-plugin.html][Install YCM]]
+
+   It is somewhat outdated. Verified steps listed:
+
+   First, you will need to install Vundle. Run the following:
+
+   #+BEGIN_SRC 
+   $ git clone https://github.com/VundleVim/Vundle.vim.git ~/.vim/bundle/Vundle.vim
+   #+END_SRC
+
+   Next, copy and paste the following at the top of ~/.vimrc file:
+
+   #+BEGIN_SRC 
+   set nocompatible              " be iMproved, required
+   filetype off                  " required
+
+   " set the runtime path to include Vundle and initialize
+   set rtp+=~/.vim/bundle/Vundle.vim
+   call vundle#begin()
+   " alternatively, pass a path where Vundle should install plugins
+   "call vundle#begin('~/some/path/here')
+
+   " let Vundle manage Vundle, required
+   Plugin 'VundleVim/Vundle.vim'
+   Plugin 'Valloric/YouCompleteMe'
+
+   " All of your Plugins must be added before the following line
+   call vundle#end()            " required
+   filetype plugin indent on    " required
+   " To ignore plugin indent changes, instead use:
+   "filetype plugin on
+   "
+   " Brief help
+   " :PluginList       - lists configured plugins
+   " :PluginInstall    - installs plugins; append `!` to update or just :PluginUpdate
+   " :PluginSearch foo - searches for foo; append `!` to refresh local cache
+   " :PluginClean      - confirms removal of unused plugins; append `!` to auto-approve removal
+   "
+   " see :h vundle for more details or wiki for FAQ
+   " Put your non-Plugin stuff after this line
+   #+END_SRC
+
+   Next, install Vundle and YouCompleteMe in vim. To do this, open up vim and install plugins:
+
+   #+BEGIN_SRC 
+   $ vim
+   :PluginInstall
+   #+END_SRC
+
+   This command within vim will install Vundle and YouCompleteMe plugins directly from the Github repositories, so make sure that you have Internet       connection. Wait until it says "Done" at the bottom of vim. If may take a while, to check the status: htop. And it may report YCM server crashes.
+
+   Set the two lines at the top of ~/.vimrc, and read the debug log. The error may go away after the next installation steps.
+
+   #+BEGIN_SRC 
+   let g:ycm_server_keep_logfiles = 1
+   let g:ycm_server_log_level = 'debug'
+   #+END_SRC
+
+   #+BEGIN_SRC 
+   $ sudo apt-get install build-essential cmake python-dev python3-dev
+   #+END_SRC
+
+   Next, you will need to change directory to where the YouCompleteMe is installed and setup clang-completion for C-family:
+
+   #+BEGIN_SRC 
+   $ cd ~/.vim/bundle/YouCompleteMe
+   $ ./install.py --clang-completer
+   #+END_SRC
+
+1. Configure YCM to use cmake
+
+   [[https://github.com/Valloric/YouCompleteMe#c-family-semantic-completion][CMake with YCM]]
+
+   If using CMake, add -DCMAKE_EXPORT_COMPILE_COMMANDS=ON when configuring (or add set(CMAKE_EXPORT_COMPILE_COMMANDS ON) to CMakeLists.txt). And make sure the generated file 'compile_commands.json` is at the top dir or link to top dir.
+
 * .vimrc
 
 [[http://stackoverflow.com/questions/23976517/vim-find-command-how-to-list-all-matched-files]]
@@ -78,23 +165,3 @@ endif
 <Leader>ihn 在多个匹配文件间循环切换
 *<Leader>指Vim所定义的映射(map)前缀，在Vim配置文件中可过变量'mapleader'进行设置，缺省为'\'。
 #+END_SRC
-
-* Vim8 and YCM etc
-
-1. Install Vim8
-
-   [[https://github.com/vim/vim/releases][Official Release]]
-
-   For MacOS, replace default vim: brew install vim --with-override-system-vi --with-lua
-
-   See also the crash bug of vim: https://github.com/Valloric/YouCompleteMe/issues/3271
-
-1. Install Vundle & YouCompleteMe
-
-   [[http://unixnme.blogspot.com/2017/03/how-to-install-youcompleteme-vim-plugin.html][Install YCM]]
-
-1. Configure YCM to use cmake
-
-   [[https://github.com/Valloric/YouCompleteMe#c-family-semantic-completion][CMake with YCM]]
-
-   If using CMake, add -DCMAKE_EXPORT_COMPILE_COMMANDS=ON when configuring (or add set(CMAKE_EXPORT_COMPILE_COMMANDS ON) to CMakeLists.txt). And make sure the generated file 'compile_commands.json` is at the top dir or link to top dir.
