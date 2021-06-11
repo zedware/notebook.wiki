@@ -1,4 +1,6 @@
-Live with multiple gcc/g++ 
+* Live with multiple gcc/g++ 
+
+In the old good days, *Nix users tend to use chroot to deploy mutiple verions of development tools [GCC with chroot](How-to-install-gcc-using-chroot). And Red Hat had made the life much easier with devtools (see []()).
 
 1. Read first
 
