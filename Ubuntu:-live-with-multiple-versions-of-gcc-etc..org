@@ -46,7 +46,7 @@ In the old good days, *Nix users tend to use chroot to deploy mutiple verions of
    done
    #+END_SRC
 
-1 Notes
+1. Notes
 
    Not found: gcc-ar-4, gcc-nm-4, gcov-dump-4, gcov-tool-4. 
 
@@ -57,6 +57,6 @@ In the old good days, *Nix users tend to use chroot to deploy mutiple verions of
    gcov-tool-5, gcov-tool-7 are 5 and 7.
    #+END_SRC
 
-** 
+** Other commands
 
 The same logic can be applied to other software like bison, clang etc. 
