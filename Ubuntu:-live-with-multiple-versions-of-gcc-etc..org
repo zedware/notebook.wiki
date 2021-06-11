@@ -1,5 +1,3 @@
-* Live with multiple gcc/g++ 
-
 In the old good days, *Nix users tend to use chroot to deploy mutiple verions of development tools [[https://github.com/zedware/notebook/wiki/How-to-install-gcc-using-chroot][GCC with chroot]]. And Red Hat had made the life much easier with [[https://github.com/zedware/notebook/wiki/How-to-install-devtoolset][devtools]]. But Ubuntu has its own solution.
 
 ** Read first
