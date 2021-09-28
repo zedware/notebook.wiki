@@ -87,6 +87,21 @@
    $ python3 install.py --all        # --all for all languages, --clangd-completer for c/c++ only
    #+END_SRC
 
+   If you are behind a corporate proxy, python may raise error like:
+
+   #+BEGIN_SRC
+   urllib.error.URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1129)>
+   #+END_SRC
+
+   To fix it, we must export the corporate's proxy and import it into Ubuntu.
+   
+   #+BEGIN_SRC
+   Click the lock button before the URL in Chrome's address bar.
+   Click the certificate, show details, and export it to file (please choose BASE64 encoding): foo.crt.
+   $ cp foo.crt /usr/local/share/ca-certificates/
+   $ sudo update-ca-certificates --verbose
+   #+END_SRC
+
 1. Configure YCM to use cmake
 
    [[https://github.com/Valloric/YouCompleteMe#c-family-semantic-completion][CMake with YCM]]
