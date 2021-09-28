@@ -10,16 +10,16 @@
    $ brew install vim --with-override-system-vi --with-lua
    ```
 
-   See also [the crash bug](https://github.com/Valloric/YouCompleteMe/issues/3271) of vim.  
+   See also [[https://github.com/Valloric/YouCompleteMe/issues/3271][the crash bug]] of vim.  
 
 1. Install Vundle & YouCompleteMe
 
-   Read [the latest document](https://github.com/ycm-core/YouCompleteMe).
+   Read [[https://github.com/ycm-core/YouCompleteMe][the latest document]].
 
    [[http://unixnme.blogspot.com/2017/03/how-to-install-youcompleteme-vim-plugin.html][Install YCM]], 
    It is somewhat outdated. Verified steps for Ubuntu 20.04/21.04/macOS:
 
-   First, you will need to install [Vundle](https://github.com/VundleVim/Vundle.vim#about), which is a plugin management tool for Vim. 
+   First, you will need to install [[https://github.com/VundleVim/Vundle.vim#about][Vundle]], which is a plugin management tool for Vim. 
    Run the following:
 
    #+BEGIN_SRC 
@@ -66,8 +66,7 @@
    :PluginInstall
    #+END_SRC
 
-   This command within vim will install Vundle and YouCompleteMe plugins directly from the Github repositories, so make sure that you have Internet       connection. Wait until it says "Done" at the bottom of vim. If may take a while, to check the status: htop. And it may report YCM server crashes like,
-`The ycmd server SHUT DOWN (restart with ':YcmRestartServer'). YC...CM before using it. Follow the instructions in the documentation.'.
+   This command within vim will install Vundle and YouCompleteMe plugins directly from the Github repositories, so make sure that you have Internet       connection. Wait until it says "Done" at the bottom of vim. If may take a while, to check the status: htop. And it may report YCM server crashes like, "The ycmd server SHUT DOWN (restart with ':YcmRestartServer'). YC...CM before using it. Follow the instructions in the documentation.".
 
    Set the two lines at the top of ~/.vimrc, and read the debug log. The error may go away after the next installation steps.
 
