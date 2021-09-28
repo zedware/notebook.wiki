@@ -4,7 +4,11 @@
 
    [[https://github.com/vim/vim/releases][Official Release]]
 
-   For MacOS, replace default vim: $ brew install vim --with-override-system-vi --with-lua
+   For MacOS, replace default vim: 
+
+   ``` 
+   $ brew install vim --with-override-system-vi --with-lua
+   ```
 
    See also the crash bug of vim: https://github.com/Valloric/YouCompleteMe/issues/3271
 
