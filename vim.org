@@ -4,19 +4,20 @@
 
    [[https://github.com/vim/vim/releases][Official Release]]
 
-   For MacOS, replace default vim: 
+   For macOS, replace default vim: 
 
    ``` 
    $ brew install vim --with-override-system-vi --with-lua
    ```
 
-   See also the crash bug of vim: https://github.com/Valloric/YouCompleteMe/issues/3271
+   See also the crash bug of vim: https://github.com/Valloric/YouCompleteMe/issues/3271 
 
 1. Install Vundle & YouCompleteMe
 
-   [[http://unixnme.blogspot.com/2017/03/how-to-install-youcompleteme-vim-plugin.html][Install YCM]]
+   Read the latest document: https://github.com/ycm-core/YouCompleteMe.
 
-   It is somewhat outdated. Verified steps listed:
+   [[http://unixnme.blogspot.com/2017/03/how-to-install-youcompleteme-vim-plugin.html][Install YCM]]
+   It is somewhat outdated. Verified steps for Ubuntu 20.04/macOS:
 
    First, you will need to install Vundle. Run the following:
 
