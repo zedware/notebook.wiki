@@ -37,9 +37,12 @@ Most of them works (tmux, jdk) except perf etc.
 
 #+BEGIN_SRC
 # apt-get install x11-apps
-$ export DISPLAY=:0
+$ export DISPLAY=$(ip route list default | awk '{print $3}'):0
+$ export LIBGL_ALWAYS_INDIRECT=1
 $ xeyes&
 #+END_SRC
+
+Disable Xming's access control to allow public access.
 
 If want to display the ssh-ed server's GUI to local desktop, edit its 
 /etc/ssh/sshd_config, turn X11Forwarding on and X11UseLocalHost off.
