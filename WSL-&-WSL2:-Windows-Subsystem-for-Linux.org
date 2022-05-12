@@ -1,11 +1,36 @@
-
 Ubuntu on Windows
+
+Items for WSL but not WSL2 are marked with "WSL only."
+
+* WFH but WSL2 can't connect to the Internet when VPN is active
+
+https://github.com/microsoft/WSL/issues/5068#issuecomment-1087206431
+
+```
+This workaround is not one time operation you need to do it every time when vpn connection lost or after machine reboot.
+
+The idea is to disable vEthernet (WSL) network adapter before connecting to VPN. In this case ip routes / interfaces of WSL 2 network is unknown for Pulse VPN, and we can now enable the WSL 2 network on top of established VPN connection.
+
+Step 1 - Disconnect from VPN (if it is connected)
+Step 2 - Go to Network Connections
+Step 3 - Disable vEthernet (WSL)
+Step 4 - Connect to VPN
+Step 5 - Enable vEthernet (WSL)
+
+Enabling/Disabling step you can do also from PowerShell. For this purpose run PowerShell as administrator:
+
+Disable WSL2 network by executing this:
+Disable-NetAdapter -Name "vEthernet (WSL)"
+
+Connect to VPN and then enable WSL2 network by executing this:
+Enable-NetAdapter -Name "vEthernet (WSL)."
+```
 
 * Installation
 
 Turn on [[https://docs.microsoft.com/en-us/windows/wsl/about][the developer mode]] or download and run ./Ubuntu.appx.
 
-* Config
+* Config (WSL1 only)
 
 1. Make bash color scheme the same as Ubuntu.
 
@@ -28,7 +53,7 @@ Defaults env_keep = "http_proxy https_proxy ftp_proxy"
 
 * Useful tools in bash
 
-Most of them works (tmux, jdk) except perf etc.
+Most of them work (tmux, JDK) except perf, etc.
 
 * X Windows
 
@@ -44,11 +69,11 @@ $ xeyes&
 
 Disable Xming's access control to allow public access.
 
-If want to display the ssh-ed server's GUI to local desktop, edit its 
+If want to display the ssh-ed server's GUI to the local desktop, edit its 
 /etc/ssh/sshd_config, turn X11Forwarding on and X11UseLocalHost off.
 Or install vncserver on the server, and run vnc viewer on desktop PC.
 
-* Known limitations of bash
+* Known limitations of bash (WSL1 only)
 
 Hotkeys like C-c, C-v, C-ins, S-ins not work.
 
@@ -72,7 +97,7 @@ $ sudo -S apt-mark hold procps strace sudo
 $ sudo -S env RELEASE_UPGRADER_NO_SCREEN=1 do-release-upgrade
 #+END_SRC
 
-* Difference between drvfs and lxfs
+* Difference between drvfs and lxfs (WSL1 only)
 
 The fstype of Windows is drvfs, while that of Ubuntu is lxfs.
 As for MySQL, the data dir should locate on lxfs, if not, 
