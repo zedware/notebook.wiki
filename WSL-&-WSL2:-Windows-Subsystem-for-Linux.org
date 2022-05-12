@@ -2,7 +2,81 @@ Ubuntu on Windows
 
 Items for WSL but not WSL2 are marked with "WSL only."
 
-* WFH but WSL2 can't connect to the Internet when VPN is active
+* Installation
+
+Turn on [[https://docs.microsoft.com/en-us/windows/wsl/about][the developer mode]] or download and run ./Ubuntu.appx.
+
+* Config bash and fonts (WSL1 only)
+
+1. Make bash color scheme the same as Ubuntu.
+
+   [[https://medium.com/@jgarijogarde/make-bash-on-ubuntu-on-windows-10-look-like-the-ubuntu-terminal-f7566008c5c2][Make Bash on Ubuntu on Windows 10 Look Like the Ubuntu Terminal]] 
+
+2. Chinese Fonts
+
+   [[https://www.zhihu.com/question/46967766][How to download and set Microsoft YaHei Mono]], [[https://github.com/Microsoft/BashOnWindows/files/1362006/Microsoft.YaHei.Mono.zip][Microsoft YaHei Mono.zip.]]
+
+* Proxy
+
+   [[https://help.ubuntu.com/community/AptGet/Howto#Setting_up_apt-get_to_use_a_http-proxy][http-proxy]].
+
+1. Config http_proxy, https_proxy environment variables in ~/.bash_profile
+1. For sudo apt to work, edit /etc/sudoers, add: 
+
+#+BEGIN_SRC
+Defaults env_keep = "http_proxy https_proxy ftp_proxy"
+#+END_SRC
+
+* Useful tools in bash
+
+Most of them work (tmux, JDK) except perf, etc. (WSL only)
+WSL2 is built upon Hyper-V; Ubuntu works just like a VM.
+
+* X Windows
+
+1. Install X server like [[https://sourceforge.net/projects/xming/][xming]]
+1. Install and run X11 applications
+
+#+BEGIN_SRC
+# apt-get install x11-apps
+$ export DISPLAY=$(ip route list default | awk '{print $3}'):0
+$ export LIBGL_ALWAYS_INDIRECT=1
+$ xeyes&
+#+END_SRC
+
+Disable Xming's access control to allow public access.
+
+If you want to display the ssh-ed server's GUI to the local desktop, edit its 
+/etc/ssh/sshd_config, turn X11Forwarding on and X11UseLocalHost off.
+Or install vncserver on the server, and run VNC viewer on desktop PC.
+
+* Known limitations of bash (WSL1 only)
+
+Hotkeys like C-c, C-v, C-ins, S-ins do not work.
+
+* Upgrade Ubuntu
+
+[[http://wsl-guide.org/en/latest/update.html][Upgrade Ubuntu]]
+
+Because WSL uses the standard Ubuntu installation, upgrading your 
+packages should look very familiar:
+
+#+BEGIN_SRC
+$ sudo apt-get update
+$ sudo apt-get upgrade
+#+END_SRC
+
+You can also upgrade to the latest version of Ubuntu with the following 
+command (caution, this will take quite some time)!:
+
+#+BEGIN_SRC
+$ sudo -S apt-mark hold procps strace sudo
+$ sudo -S env RELEASE_UPGRADER_NO_SCREEN=1 do-release-upgrade
+#+END_SRC
+
+* Troubleshooting
+
+** Work from home, but WSL2 can't connect to the Internet when the VPN is active
 
 https://github.com/microsoft/WSL/issues/5068#issuecomment-1087206431
 
@@ -26,81 +100,10 @@ Connect to VPN and then enable WSL2 network by executing this:
 Enable-NetAdapter -Name "vEthernet (WSL)."
 ```
 
-* Installation
-
-Turn on [[https://docs.microsoft.com/en-us/windows/wsl/about][the developer mode]] or download and run ./Ubuntu.appx.
-
-* Config (WSL1 only)
-
-1. Make bash color scheme the same as Ubuntu.
-
-   [[https://medium.com/@jgarijogarde/make-bash-on-ubuntu-on-windows-10-look-like-the-ubuntu-terminal-f7566008c5c2][Make Bash on Ubuntu on Windows 10 Look Like the Ubuntu Terminal]] 
-
-2. Chinese Fonts
-
-   [[https://www.zhihu.com/question/46967766][How to download and set Microsoft YaHei Mono]], [[https://github.com/Microsoft/BashOnWindows/files/1362006/Microsoft.YaHei.Mono.zip][Microsoft YaHei Mono.zip.]]
-
-* Proxy
-
-   [[https://help.ubuntu.com/community/AptGet/Howto#Setting_up_apt-get_to_use_a_http-proxy][http-proxy]].
-
-1. Config http_proxy, https_proxy environment variables in ~/.bash_profile
-1. For sudo apt to work, edit /etc/sudoers, add: 
-
-#+BEGIN_SRC
-Defaults env_keep = "http_proxy https_proxy ftp_proxy"
-#+END_SRC
-
-* Useful tools in bash
-
-Most of them work (tmux, JDK) except perf, etc.
-
-* X Windows
-
-1. Install X server like [[https://sourceforge.net/projects/xming/][xming]]
-1. Install and run X11 applications
-
-#+BEGIN_SRC
-# apt-get install x11-apps
-$ export DISPLAY=$(ip route list default | awk '{print $3}'):0
-$ export LIBGL_ALWAYS_INDIRECT=1
-$ xeyes&
-#+END_SRC
-
-Disable Xming's access control to allow public access.
-
-If want to display the ssh-ed server's GUI to the local desktop, edit its 
-/etc/ssh/sshd_config, turn X11Forwarding on and X11UseLocalHost off.
-Or install vncserver on the server, and run vnc viewer on desktop PC.
-
-* Known limitations of bash (WSL1 only)
-
-Hotkeys like C-c, C-v, C-ins, S-ins not work.
-
-* Upgrade Ubuntu
-
-[[http://wsl-guide.org/en/latest/update.html][Upgrade Ubuntu]]
-
-Because WSL uses the standard Ubuntu installation, upgrading your 
-packages should look very familiar:
-
-#+BEGIN_SRC
-$ sudo apt-get update
-$ sudo apt-get upgrade
-#+END_SRC
-
-You can aso upgrade to the latest version of Ubuntu with the following 
-command (caution, this will take quite some time)!:
-
-#+BEGIN_SRC
-$ sudo -S apt-mark hold procps strace sudo
-$ sudo -S env RELEASE_UPGRADER_NO_SCREEN=1 do-release-upgrade
-#+END_SRC
-
-* Difference between drvfs and lxfs (WSL1 only)
+** Difference between drvfs and lxfs (WSL1 only)
 
 The fstype of Windows is drvfs, while that of Ubuntu is lxfs.
-As for MySQL, the data dir should locate on lxfs, if not, 
+As for MySQL, the data-dir should locate on lxfs; if not, 
 and put it on /mnt/C/ etc., fdatasync() will report errors,
 like errno=5.
 
