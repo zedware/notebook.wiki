@@ -99,6 +99,7 @@ Disable-NetAdapter -Name "vEthernet (WSL)"
 Connect to VPN and then enable WSL2 network by executing this:
 Enable-NetAdapter -Name "vEthernet (WSL)."
 ```
+For the detailed explanation, https://wheatevo.com/wsl-2-and-vpn/ is a good summary.
 
 ** Difference between drvfs and lxfs (WSL1 only)
 
