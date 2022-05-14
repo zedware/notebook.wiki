@@ -132,7 +132,7 @@ To delete the route rules using ifIndex 20,
 Remove-NetRoute 172.23.48.0/20 -InterfaceIndex 20
 ```
 
-We can also use the "net sh", "route" alternatives in CMD.exe instead of PowerShell.
+We can also use the "netsh", "route" alternatives in CMD.exe instead of PowerShell.
 
 For the detailed explanation, https://wheatevo.com/wsl-2-and-vpn/ is a good summary.
 
