@@ -1,6 +1,4 @@
-Ubuntu on Windows
-
-Items for WSL but not WSL2 are marked with "WSL only."
+This article explains the problems for Ubuntu on Windows. Items for WSL but not WSL2 have the mark "WSL only."
 
 * Installation
 
@@ -8,7 +6,7 @@ Turn on [[https://docs.microsoft.com/en-us/windows/wsl/about][the developer mode
 
 * Config bash and fonts (WSL1 only)
 
-1. Make bash color scheme the same as Ubuntu.
+1. Make the bash color scheme the same as Ubuntu.
 
    [[https://medium.com/@jgarijogarde/make-bash-on-ubuntu-on-windows-10-look-like-the-ubuntu-terminal-f7566008c5c2][Make Bash on Ubuntu on Windows 10 Look Like the Ubuntu Terminal]] 
 
@@ -21,7 +19,7 @@ Turn on [[https://docs.microsoft.com/en-us/windows/wsl/about][the developer mode
    [[https://help.ubuntu.com/community/AptGet/Howto#Setting_up_apt-get_to_use_a_http-proxy][http-proxy]].
 
 1. Config http_proxy, https_proxy environment variables in ~/.bash_profile
-1. For sudo apt to work, edit /etc/sudoers, add: 
+1. For "sudo apt" to work, edit /etc/sudoers, add: 
 
 #+BEGIN_SRC
 Defaults env_keep = "http_proxy https_proxy ftp_proxy"
@@ -30,29 +28,39 @@ Defaults env_keep = "http_proxy https_proxy ftp_proxy"
 * Useful tools in bash
 
 Most of them work (tmux, JDK) except perf, etc. (WSL only)
-WSL2 is built upon Hyper-V; Ubuntu works just like a VM.
+WSL2 runs upon Hyper-V; Ubuntu works just like in a VM.
 
 * X Windows
 
-1. Install X server like [[https://sourceforge.net/projects/xming/][xming]]
+1. Install X server like [[https://sourceforge.net/projects/xming/][Xming]]
+1. Install Fonts for Xming [[https://sourceforge.net/projects/xming/files/Xming-fonts/][Xming fonts]]
 1. Install and run X11 applications
 
-#+BEGIN_SRC
-# apt-get install x11-apps
-$ export DISPLAY=$(ip route list default | awk '{print $3}'):0
-$ export LIBGL_ALWAYS_INDIRECT=1
-$ xeyes&
-#+END_SRC
+   #+BEGIN_SRC
+   # apt-get install x11-apps
+   $ export DISPLAY=$(ip route list default | awk '{print $3}'):0
+   $ export LIBGL_ALWAYS_INDIRECT=1
+   $ xeyes&
+   #+END_SRC
 
-Disable Xming's access control to allow public access.
+1. Install Google Chrome and run it
+
+   #+BEGIN_SRC
+   $ wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+   $ dpkg -i google-chrome-stable_current_amd64.deb
+   $ google-chrome&
+   #+END_SRC
+
+Disable Xming's access control to allow public access. It looks like a security 
+risk, but it is ok for me.
 
 If you want to display the ssh-ed server's GUI to the local desktop, edit its 
-/etc/ssh/sshd_config, turn X11Forwarding on and X11UseLocalHost off.
-Or install vncserver on the server, and run VNC viewer on desktop PC.
+/etc/ssh/sshd_config, and turn X11Forwarding on and X11UseLocalHost off. Or install 
+vncserver on the server, and run VNC viewer on desktop PC.
 
 * Known limitations of bash (WSL1 only)
 
-Hotkeys like C-c, C-v, C-ins, S-ins do not work.
+Hotkeys like C-c, C-v, C-ins, S-ins do not work. WSL2 has already fixed it.
 
 * Upgrade Ubuntu
 
@@ -67,7 +75,7 @@ $ sudo apt-get upgrade
 #+END_SRC
 
 You can also upgrade to the latest version of Ubuntu with the following 
-command (caution, this will take quite some time)!:
+command (caution, this will take quite some time)!
 
 #+BEGIN_SRC
 $ sudo -S apt-mark hold procps strace sudo
@@ -81,9 +89,12 @@ $ sudo -S env RELEASE_UPGRADER_NO_SCREEN=1 do-release-upgrade
 https://github.com/microsoft/WSL/issues/5068#issuecomment-1087206431
 
 ```
-This workaround is not one time operation you need to do it every time when vpn connection lost or after machine reboot.
+This workaround is not a one-time operation. You have to do it whenever the VPN 
+connection is lost or after a machine reboot.
 
-The idea is to disable vEthernet (WSL) network adapter before connecting to VPN. In this case ip routes / interfaces of WSL 2 network is unknown for Pulse VPN, and we can now enable the WSL 2 network on top of established VPN connection.
+The idea is to disable vEthernet (WSL) network adapter before connecting to VPN. 
+In this case, "ip routes /interfaces" of the WSL2 network are unknown for Pulse VPN, 
+and we can now enable the WSL2 network on top of the established VPN connection.
 
 Step 1 - Disconnect from VPN (if it is connected)
 Step 2 - Go to Network Connections
@@ -91,35 +102,37 @@ Step 3 - Disable vEthernet (WSL)
 Step 4 - Connect to VPN
 Step 5 - Enable vEthernet (WSL)
 
-Enabling/Disabling step you can do also from PowerShell. For this purpose run PowerShell as administrator:
+Enabling/Disabling step can also be from PowerShell. For this purpose, run PowerShell as administrator:
 
-Disable WSL2 network by executing this:
-Disable-NetAdapter -Name "vEthernet (WSL)"
+Disable the WSL2 network by executing this:
 
-Connect to VPN and then enable WSL2 network by executing this:
-Enable-NetAdapter -Name "vEthernet (WSL)."
+PS> Disable-NetAdapter -Name "vEthernet (WSL)"
+
+Connect to VPN and then enable the WSL2 network by executing this:
+
+PS> Enable-NetAdapter -Name "vEthernet (WSL)."
 ```
 
-The root cause of the problem is there are more than one route rules for WSL ip address.
+The root cause of the problem is there is more than one route rule for the WSL IP address.
 To get the interface index and IP address of vEthernet (WSL), run this command in PowerShell: 
 
 ```
-Get-NetIpAddress -InterfaceAlias "vEthernet (WSL)" | Format-Table -Property ifIndex,IPAddress
+PS> Get-NetIpAddress -InterfaceAlias "vEthernet (WSL)" | Format-Table -Property ifIndex,IPAddress
 ifIndex IPAddress
 ------- ---------
      49 172.23.48.1
 ```
 
-To get the similiar information for the VPN connection,
+To get similar information for the VPN connection,
 
 ```
-Get-NetIpAddress -InterfaceAlias "*VPN*" | Format-Table -Property ifIndex,IPAddress
+PS> Get-NetIpAddress -InterfaceAlias "*VPN*" | Format-Table -Property ifIndex,IPAddress
 ```
 
 To get the route rules,
 
 ```
-Get-NetRoute -DestinationPrefix 172.23.48.0* | Format-Table -AutoSize
+PS> Get-NetRoute -DestinationPrefix 172.23.48.0* | Format-Table -AutoSize
 ifIndex DestinationPrefix NextHop     RouteMetric ifMetric PolicyStore
 ------- ----------------- -------     ----------- -------- -----------
 20      172.23.48.0/20    0.0.0.0               1 35       ActiveStore
@@ -129,18 +142,18 @@ ifIndex DestinationPrefix NextHop     RouteMetric ifMetric PolicyStore
 To delete the route rules using ifIndex 20,
 
 ```
-Remove-NetRoute 172.23.48.0/20 -InterfaceIndex 20
+PS> Remove-NetRoute 172.23.48.0/20 -InterfaceIndex 20
 ```
 
-We can also use the "netsh", "route" alternatives in CMD.exe instead of PowerShell.
+We can also use the "netsh," and "route" alternatives in CMD.exe instead of PowerShell.
 
-For the detailed explanation, https://wheatevo.com/wsl-2-and-vpn/ is a good summary.
+For a detailed explanation, https://wheatevo.com/wsl-2-and-vpn/ is a good summary.
 
 ** Difference between drvfs and lxfs (WSL1 only)
 
 The fstype of Windows is drvfs, while that of Ubuntu is lxfs.
 As for MySQL, the data-dir should locate on lxfs; if not, 
-and put it on /mnt/C/ etc., fdatasync() will report errors,
+put it on /mnt/C/ etc., fdatasync() will report errors,
 like errno=5.
 
 #+BEGIN_SRC
