@@ -30,36 +30,70 @@ https://www.cyberciti.biz/faq/how-to-fix-x11-forwarding-request-failed-on-channe
 
 1. WSL Linux 
 
-Local /etc/ssh/ssh_config.
+    Local /etc/ssh/ssh_config.
 
-#+BEGIN_SRC
- 19 Host *
- 20     ForwardAgent yes
- 21     ForwardX11 yes
- 22     ForwardX11Trusted yes
-...
- 49     SendEnv LANG LC_*
- 50     HashKnownHosts yes
- 51     GSSAPIAuthentication yes
- 52     XauthLocation /usr/bin/xauth
-#+END_SRC
+        #+BEGIN_SRC
+         19 Host *
+         20     ForwardAgent yes
+         21     ForwardX11 yes
+         22     ForwardX11Trusted yes
+        ...
+         49     SendEnv LANG LC_*
+         50     HashKnownHosts yes
+         51     GSSAPIAuthentication yes
+         52     XauthLocation /usr/bin/xauth
+        #+END_SRC
 
 1. SSH Server
 
-Remote /etc/ssh/sshd_config.
+    Remote /etc/ssh/sshd_config.
+
+        #+BEGIN_SRC
+        X11Forwarding yes
+        X11UseLocalhost no
+
+        # Turn it on for passwd-less login using ed25519 and rsa etc.
+        PubkeyAuthentication yes
+
+        # Default is INFO
+        LogLevel DEBUG
+        #+END_SRC
+
+    To make the changes take effect.
+
+        #+BEGIN_SRC
+        # kill -SIGHUP $(pgrep -f "sshd -D")
+        Or
+        # service sshd reload
+        #+END_SRC
+
+1. Debug on the client side
+
+        #+BEGIN_SRC
+        $ ssh -X -v -v -v user@ip 
+        #+END_SRC
+
+** CentOS and selinx!
+
+The client can't login with rsa, ed25519 etc. And turn on the LogLevel to DEBUG in sshd_config, found sth. like,
 
 #+BEGIN_SRC
-X11Forwarding yes
-X11UseLocalhost no
-
-# service sshd reload
+# tail -f /var/log/secure
+<snipped>
+...sshd[52581]: debug1: Could not open authorized keys '/data/home/zedware/.ssh/authorized_keys': Permission denied
+<snipped>
 #+END_SRC
 
-1. Debug
+This comment from https://stackoverflow.com/questions/20688844/sshd-gives-error-could-not-open-authorized-keys-although-permissions-seem-corre 
+saved the day.
 
 #+BEGIN_SRC
-$ ssh -X -v -v -v user@ip 
-#+END_SRC
+I had the same problem with the same cause, but restorecon didn't work. 
+I had to change the SELinux type explicitly. 
+chcon -Rv -t ssh_home_t ~/.ssh – Jonathan
+#+END_SRC 
+
+The non-default home path and selinux caused the problem.
 
 ** SSH server on WSL
 
